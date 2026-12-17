@@ -8,6 +8,9 @@ const SCENES = {
   beat: { module: './beat.js', data: 'data/pairs.json' },
   bodies: { module: './nine.js', data: 'data/nine.json' },
   inside: { module: './inside.js', data: 'data/inside.json' },
+  excite: { module: './excite.js' },
+  patch: { module: './patch.js', data: 'data/inside.json' },
+  bulk: { module: './bulk.js', data: 'data/inside.json' },
 };
 const mounted = new Map();
 
