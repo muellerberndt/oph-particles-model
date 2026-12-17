@@ -1,2 +1,3 @@
-// Written by tools/build_page.py from tools/fixtures/law.json: the recorded sphere of 320 cells.
-export const RECORDED = {"seed": 2026120113, "level": 2, "start": "c5cef6624c3cefa8e3892ce02dfa8b730179316774fa11d1ccc17db6bf8a26b4", "end": "25addc49ecc3fa92bec744a28329df03719551e9510dc9b1f3105000535f8c4b", "contacts": 411};
+// Written by tools/build_page.py from tools/fixtures/law.json: the recorded complete spheres of 320, 1,280 and 5,120 cells.
+export const LEVELS = {"2": {"seed": 2026120113, "level": 2, "start": "c5cef6624c3cefa8e3892ce02dfa8b730179316774fa11d1ccc17db6bf8a26b4", "end": "25addc49ecc3fa92bec744a28329df03719551e9510dc9b1f3105000535f8c4b", "contacts": 411}, "3": {"seed": 2026120113, "level": 3, "start": "4b05c9a9ed96cf9923457498dfb4d2d5d80826a2235571f8bd432c75ceba63dd", "end": "da439adb35b0854eeab2d77c269e4a8dfab2bbba0f59381d2d92528629963695", "contacts": 1671}, "4": {"seed": 2026120113, "level": 4, "start": "5b3243e47e0cac1438ba3eda0298e8451e6f76cd9ad67ba87f704e5c1f407f95", "end": "77f06029d16f2d393e57900ddcb4c1074bcafe529df44fe919005132d1262211", "contacts": 6789}};
+export const RECORDED = LEVELS[2];

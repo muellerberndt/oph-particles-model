@@ -15,7 +15,8 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "web"
-STEPS = ["rule", "leftover", "charge", "beat", "bodies", "inside", "live", "open", "story", "origins"]
+STEPS = ["rule", "leftover", "charge", "beat", "bodies", "inside", "excitations", "excite", "patch", "bulk", "live", "open",
+         "story", "origins"]
 SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
 
 
@@ -50,7 +51,7 @@ async def main(out: Path, reduced: bool):
             await page.wait_for_timeout(600)
             for step in STEPS:
                 await page.evaluate(f"document.getElementById('{step}').scrollIntoView()")
-                await page.wait_for_timeout(5500 if step in ("rule", "inside") else 3500)
+                await page.wait_for_timeout(5500 if step in ("rule", "inside", "excite", "patch", "bulk") else 3500)
                 await page.screenshot(path=str(out / f"{name}-{step}.png"))
             await page.evaluate("document.getElementById('beat').scrollIntoView()")
             await page.click("#beat .q")

@@ -41,6 +41,7 @@ DESCRIPTION = ("A visual explainer. Cells on a sphere compare notes with their t
 KINDS = {
     "proved": "Proved", "lean": "Machine-checked", "recorded": "Recorded", "prepared": "Prepared",
     "supplied": "Supplied", "law": "Declared", "test": "Test of this page", "open": "Open", "see": "Look at it",
+    "picture": "Drawing",
 }
 LEGEND = ("Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read "
           "from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated "
@@ -54,7 +55,8 @@ STEPS = [
              "three neighbours and repair by one fixed rule. Particles are what repair cannot remove.",
         label="A sphere of 320 cells, each empty, with one unit or with two. Pairs of neighbouring cells light up "
               "as they compare their stocks, and the stocks even out.",
-        chips=[("The rule", LAW + "SPEC.md#primary"), ("Paper", PAPER), ("Watch in the Collider", COLLIDER + "?mode=screen")],
+        chips=[("The rule", LAW + "SPEC.md#primary"), ("Paper", PAPER), ("Watch in the Collider", COLLIDER + "?mode=screen"),
+               ("From a defect to a particle", "#excitations")],
         plain=[
             "Every cell of the sphere holds nothing, one unit or two. At the start each cell draws its stock at "
             "random, and every one of the seven possible stocks is equally likely. Nobody has arranged anything.",
@@ -331,6 +333,165 @@ OPEN_PRECISE = [
      [("Collider", COLLIDER + "standard-model.html")]),
 ]
 
+# From a defect to a particle: one defect followed through the three levels of a test. 1 · Substrate: the law's own run.
+# 2a · Observer measurements and effective fields: one observer's patch, its field and its bookkeeping. 2b · Shared
+# reconstruction: the balls of two observers and the place where their records agree.
+OBSERVERS = RER + "paper/observers_are_all_you_need.pdf"
+FAQ = "https://floatingpragma.ai/faq/"
+EVENTS = RER + "Lean/EventAlgebra/"
+DEFECT_LEAD = ("One defect, followed from the screen into the space that observers share. On the screen it is a charge that "
+               "repair cannot remove. In one observer's patch it is a source in a field, and what the observer can expect of "
+               "it is a state. Where the records of two observers match, it sits at one place.")
+LEVELS = [
+    ("1 · Substrate", "what the screen keeps, run by the law itself"),
+    ("2a · Observer measurements and effective fields", "what one observer reads, and what it can expect"),
+    ("2b · Shared reconstruction", "where observers who compare their records find it"),
+]
+DEFECT_STEPS = [
+    dict(
+        id="excite", title="The screen keeps its defects", stage="tall", level="1 · Substrate",
+        tags=[("test", "Run in your browser, checked against the law"), ("law", "Charges declared by the law")],
+        lead="A sphere of 1,280 cells starts uniformly random and runs one pass of the law. Loads even out where they "
+             "can. What no write can remove stays: the charges, the pairs 0 and −1 that a double breaks into, and singles "
+             "that a coin moves whole.",
+        label="A sphere of triangular cells coloured by the charge of each stock: blue +⅓, grey 0, orange −1, violet a "
+              "double, dark an empty cell. Seams light up as contacts are served. Amber links join the two cells of a pair "
+              "made from a double, small arrows mark singles moved by a coin. Point at a cell or tap it to read the notes "
+              "on its three seams.",
+        chips=[("Paper, sections 4 to 6", PAPER), ("Four complete spheres", LAW + "README.md#four-complete-spheres"),
+               ("FAQ: What is a particle?", FAQ + "what-is-a-particle/")],
+        plain=[
+            "Every cell starts with a random stock: nothing, one card or two. Neighbours meet once each and even out what "
+            "they can. A double beside an empty cell becomes two single cards, a blank one and one of −1. A single card "
+            "beside an empty cell cannot be halved, so a coin decides which of the two keeps it.",
+            "Every write keeps three totals: the charge, the colour number and the weak number. So no repair can turn a "
+            "charged region into an empty one. What the pass leaves is a mosaic of charges, and no later repair removes "
+            "them. These are the defects, and they are what the neighbours keep finding.",
+            "Each write notes on its seam the charge that crossed. On this sphere the seams start blank, so the notes on a "
+            "cell's three seams add up to the charge that crossed into it during the pass. Where the notes start balanced, "
+            "as on the patch of step 3, the same sum reads the whole charge inside.",
+        ],
+        precise=[
+            ("law", "Seven stocks with charges 0, +⅓ (three colours), 0, −1 and −1 for the double. The values, their unit "
+             "and their sign are part of the law.", [("Specification", LAW + "SPEC.md#primary")]),
+            ("proved", "What no repair can change: every write keeps the colour number, the weak number and the charge of "
+             "its two ends, so a region whose totals differ from zero is never repaired into an empty one.",
+             [("Paper, section 4", PAPER)]),
+            ("proved", "Every write keeps, at each cell, the sum of its outward seam notes minus its charge. With blank seams "
+             "at the start, the notes around any region add up to the charge that crossed into it; with balanced seams, "
+             "to the charge inside.", [("Paper, section 4", PAPER)]),
+            ("proved", "The only possible pair: a double and an empty cell become the charges 0 and −1. A single beside an "
+             "empty cell moves whole, by a fair coin.", [("Paper, sections 5 and 6", PAPER)]),
+            ("recorded", "One pass of the complete spheres of 1,280 and 5,120 cells makes 44 and 183 such pairs and leaves 26 "
+             "and 100 full-and-empty contacts that met too early.", [("Four complete spheres", LAW + "README.md#four-complete-spheres")]),
+            ("test", "From the recorded start this page reaches the recorded end in every cell of both spheres, with the "
+             "same coins and seam notes as the Python law.", [("Port", REPO + "web/js/law.js"), ("Test", REPO + "tools/test_law.mjs")]),
+            ("see", "The same pass on spheres up to level 202.", [("Collider", COLLIDER + "?mode=screen")]),
+        ],
+        scope="One pass serves every contact once. On a closed sphere the notes cannot start balanced: the notes of all "
+              "seams add up to zero, and the charge of the sphere does not.",
+    ),
+    dict(
+        id="patch", title="Each observer reads a field", stage="tall", level="2a · Observer measurements and effective fields",
+        tags=[("proved", "Patch field proved, its wave step supplied"), ("lean", "Beat proved, machine-checked, tested on 352 pairs")],
+        lead="The patch of screen around observer P holds its history, read as a field in two directions of space and one "
+             "of time. The pair of step 4 is a source in it. What P can expect of the pair is a state, and a record updates it.",
+        label="Left: observer P's patch as a disc that grows with P's own count above the cone of its history, Q's patch "
+              "overlapping it, and the pair of step 4 as two cards inside a dashed ring whose notes add up to −1. Right: "
+              "the state of the pair as a two by two table, chances on the diagonal and the coherence of the two orders off "
+              "it, the rules of Born and Lüders, and the chance that A finds its charge changed, visit by visit.",
+        chips=[("FAQ: Why do observers experience collapse?", FAQ + "why-do-observers-experience-wave-function-collapse/"),
+               ("Spacetime paper, section 4", SPACETIME), ("Paper, section 7", PAPER)],
+        plain=[
+            "News travels one contact per round, so after k rounds P has heard of exactly the cells within k contacts. That "
+            "patch is P's history. Read on a fine screen it is a field in two directions of space and one of time: the "
+            "disc is space, and P's count runs up the cone.",
+            "The pair of step 4 lies in the patches of P and of Q. Every card that crossed a seam left a note. With the notes "
+            "balanced at the start, as in step 3, the notes on any ring around the pair add up to its charge, −1 or three "
+            "whole thirds, however large the ring. That is Gauss's law, read on the patch.",
+            "What P can expect of the pair is a piece of bookkeeping: a state that gives every question its chance. Left "
+            "unread, the chance to find the −1 at A swings between both orders, as in a superposition. A copy of the order "
+            "after the first visit, never read, stops the swing, and the copied pair differs from the unread one at every "
+            "later visit. Reading the order writes a record, and the book updates by Lüders' rule. The cards do not jump. "
+            "That is what an observer experiences as the collapse of the wave function.",
+        ],
+        precise=[
+            ("lean", "A journal after k rounds holds exactly the cells within k contacts: the patch around an observer is "
+             "its history.", [("ObserverReceiptShells.lean", RER + "Lean/Geometry/ObserverReceiptShells.lean"),
+                              ("PatchObserver.lean", RER + "Lean/Geometry/PatchObserver.lean")]),
+            ("proved", "With the wave step of the screen in its quiet state, the history on a patch reads as the free "
+             "quantum field in two directions of space and one of time, every wave at one speed.", [("Spacetime paper, section 4", SPACETIME)]),
+            ("supplied", "The wave step is declared by the model beside the law, and the repairs of the law do not contain "
+             "it. It runs with all contacts enrolled.", [("Spacetime paper, section 4", SPACETIME)]),
+            ("proved", "Gauss's law on the patch is a theorem of the write rule: with balanced notes at the start, the notes "
+             "around any region add up to the charge inside, in whole thirds. The values of the charges are declared by "
+             "the law.", [("Paper, section 4", PAPER), ("Specification", LAW + "SPEC.md#what-is-declared")]),
+            ("lean", "Chances that add up are traces with one state, which is Born's rule, and after a sharp answer exactly "
+             "one update leaves alone every state sure of it, ρ → ΠρΠ / tr(Πρ), which is Lüders' rule.",
+             [("Observers paper", OBSERVERS), ("OperationalBornBridge.lean", EVENTS + "OperationalBornBridge.lean"),
+              ("InstrumentSelectionByCertainStates.lean", EVENTS + "InstrumentSelectionByCertainStates.lean")]),
+            ("proved", "An unread pair never looks like a copied one: A finds its charge changed at visit n with chance "
+             "½A(1 − cos nω), and for the charges of the law one of any two successive visits differs from the copied "
+             "pair by more than 0.34.", [("Paper, section 7", PAPER), ("PairWindow.lean", ROW + "row_04/PairWindow.lean")]),
+            ("prepared", "Simulated continuations of the 352 recorded pairs follow the theorem: every simulated rate lies "
+             "within 0.0000002 of it.", [("Late visits", ROW + "row_04/PAIR_WINDOW.md")]),
+            ("proved", "Records hold no phase: a list of outcomes cannot keep the sign between the two orders. The seam keeps "
+             "it until someone copies it.", [("Paper, section 5", PAPER)]),
+            ("supplied", "The free evolution of the pair, its start and its shielding are put in by hand.",
+             [("Release in the specification", LAW + "SPEC.md#release-and-detection")]),
+            ("picture", "The disc and its cone are drawn flat and to no scale. P, Q and the pair sit where their records are "
+             "stored on the screen, at the counts of the level 202 records. The ring reads its notes as balanced at the "
+             "start. A reading taken on this page is drawn with the chances of the theorem.", [("Reading", HOLO + "receivers/README.md")]),
+        ],
+        scope="P is observer 0 of the level 202 records and Q is observer B of step 6. The pair enters P's patch at P's count "
+              "9,154 and Q's at Q's count 6,936. Each count belongs to its own observer.",
+    ),
+    dict(
+        id="bulk", title="The particle takes a place", stage="tall", level="2b · Shared reconstruction",
+        tags=[("lean", "Ball and change of observer machine-checked"), ("recorded", "Recorded: the place of the pair")],
+        lead="From the same records each observer builds a ball of space that grows out of its own frame, one shell per "
+             "tick of its own count. Where the records of P and Q match, the pair stops being a spread and sits at one place "
+             "they share.",
+        label="Two families of nested balls, teal around observer P and violet around observer Q, each growing with its own "
+              "count, and the sample homes each has heard of. While one observer holds a record of the pair, the ball at "
+              "that count is lit as the region it allows. Once both hold one, the pair is a single point.",
+        chips=[("Lean: InsideOut", HOLO + "receivers/InsideOut.lean"), ("Spacetime paper, section 4", SPACETIME),
+               ("FAQ: What is the holographic principle?", FAQ + "what-is-the-holographic-principle/")],
+        plain=[
+            "P hears of a home at some count of its own. Comparing counts with other observers turns every home into one "
+            "count and three coordinates, and the coordinates that occur up to a count fill a ball around P. So P sits at "
+            "the centre of nested balls that grow as its count goes on, and so does Q, on Q's own count.",
+            "A change of observer shifts every home by one fixed amount, so P and Q describe one reconstruction from two "
+            "centres. Their balls overlap where both have heard of the same homes.",
+            "P's own count of the pair says when the news reached P, and nothing about the direction: with that count "
+            "alone the pair could be anywhere in P's ball at count 9,154. Once P and Q both hold records of it, and the records match, the "
+            "reconstruction they share puts it at one place. Nothing moved into place. The records agreed.",
+        ],
+        precise=[
+            ("lean", "An inside-out ball for every observer: from one count and three coordinates the observer recovers "
+             "every code, the coordinates that occur up to count T are those with ρ(v) ≤ T, nested convex balls around "
+             "the observer, and a change of observer shifts them by one fixed vector.",
+             [("InsideOut.lean", HOLO + "receivers/InsideOut.lean"), ("Spacetime paper, section 4", SPACETIME)]),
+            ("recorded", "Seven observers share 152,773,440 homes, and from one count and three coordinates all "
+             "1,069,414,080 of their counts come back exactly. They agree on the position of the pair, which is unique "
+             "among their common entries: count 9,154 for observer 0 and 6,936 for observer B.",
+             [("Reading", HOLO + "receivers/README.md"), ("Paper, section 7", PAPER)]),
+            ("proved", "Two readings of the patch field supply a third direction: stepped inward they give the free field "
+             "in three directions of space, every wave at one speed, and the readings near the observer hold the field of the whole ball.",
+             [("Spacetime paper, section 4", SPACETIME)]),
+            ("open", "The coordinates become distances after one more comparison. The same records fit placements in which "
+             "observers 0 and B are anywhere from 2 to 837 units apart.", [("Reading", HOLO + "receivers/README.md")]),
+            ("picture", "The chart has no ruler, so the picture draws the three coordinates in the symmetric frame of the "
+             "four counts, where each ball is a regular solid with twelve faces. The glow around the pair before the "
+             "records match marks the region, and the homes drawn are a thin sample that lies on a few sheets.",
+             [("Data of the picture", "data/inside.json")]),
+            ("see", "The ball that seven observers reconstruct from the level 202 records.", [("Hologram in the Collider", WORLD)]),
+        ],
+        scope="The two counts belong to two clocks. The picture lets P's count run first and Q's after it, and shows no time "
+              "that both share.",
+    ),
+]
+
 # Earlier addresses of this site, sent to the matching step.
 ROUTES = {
     "journey": "rule", "universe": "rule", "carrier": "rule", "observer": "rule", "zoom": "rule", "screen": "rule",
@@ -338,7 +499,7 @@ ROUTES = {
     "decoder": "charge", "particles": "charge", "readout": "beat", "nowave": "beat", "detector": "beat",
     "field": "beat", "space": "inside", "cosmos": "live", "map": "inside", "data": "open", "matches": "open",
     "results": "open", "masses": "open", "openwave": "open", "constructions": "open", "equations": "open",
-    "cosmology": "open", "leptons": "open", "hadrons": "open", "spectrum": "open", "story": "rule", "findings": "open",
+    "cosmology": "open", "excitations": "excitations", "leptons": "open", "hadrons": "open", "spectrum": "open", "story": "rule", "findings": "open",
 }
 
 e = html.escape
@@ -532,6 +693,42 @@ CONTROLS = {
     </div>
     <p class="status" id="bodies-status" aria-live="off"></p>
     <div class="actions"><button type="button" class="btn" id="bodies-many">Take 1,000 readings</button></div>""",
+    "excite": """
+    <div class="seg" role="group" aria-label="Size of the sphere">
+      <button type="button" data-level="3" aria-pressed="true">1,280 cells</button>
+      <button type="button" data-level="4" aria-pressed="false">5,120 cells</button>
+    </div>
+    <ul class="keys" aria-label="What the pass leaves, with an example of each">
+      <li><button type="button" data-key="births"><i class="sw link" aria-hidden="true"></i><span>A double evens out into 0 and −1</span><b>0</b></button></li>
+      <li><button type="button" data-key="moves"><i class="sw arrow" aria-hidden="true">›</i><span>A single moves whole, by a coin</span><b>0</b></button></li>
+      <li><button type="button" data-key="left"><i class="sw dots" aria-hidden="true"></i><span>Full beside empty, met too early</span><b>0</b></button></li>
+    </ul>
+    <p class="swatches" aria-label="Charge of each cell"><span><i style="--c:#338ced"></i>+⅓</span><span><i style="--c:#8b95a7"></i>0</span><span><i style="--c:#e76624"></i>−1</span><span><i style="--c:#9887ef"></i>double −1</span><span><i style="--c:#0e1626"></i>empty</span></p>
+    <div class="equation">
+      <div><span>Notes on its seams</span><b id="excite-notes">·</b></div><i aria-hidden="true">=</i><div><span>Change of its charge</span><b id="excite-cross">·</b></div>
+    </div>
+    <p class="status" id="excite-cell" aria-live="polite"></p>
+    <p class="status" id="excite-totals" aria-live="off"></p>
+    <p class="status" id="excite-status" aria-live="polite"></p>
+    <div class="actions"><button type="button" class="btn" id="excite-again">Run again</button><button type="button" class="btn" id="excite-random">Random start</button></div>""",
+    "patch": """
+    <div class="seg" role="group" aria-label="What happens to the order of the pair">
+      <button type="button" data-mode="free" aria-pressed="true">Left unread</button>
+      <button type="button" data-mode="copy" aria-pressed="false">Order copied after visit 1</button>
+    </div>
+    <p class="status" id="patch-status" aria-live="off"></p>
+    <div class="actions"><button type="button" class="btn" id="patch-read">Read the order</button><button type="button" class="btn" id="patch-start">From visit 0</button></div>""",
+    "bulk": """
+    <label class="slide"><span>P's count</span><input type="range" id="bulk-p" min="0" max="13952" value="0" aria-label="Count of observer P"><span>13,952</span></label>
+    <label class="slide"><span>Q's count</span><input type="range" id="bulk-q" min="0" max="10238" value="0" aria-label="Count of observer Q"><span>10,238</span></label>
+    <div class="actions">
+      <div class="seg" role="group" aria-label="Whose view">
+        <button type="button" data-from="P" aria-pressed="true">Seen from P</button>
+        <button type="button" data-from="Q" aria-pressed="false">Seen from Q</button>
+      </div>
+      <button type="button" class="btn" id="bulk-grow">Grow P's ball, then Q's</button>
+    </div>
+    <p class="status" id="bulk-status" aria-live="off"></p>""",
     "inside": """
     <label class="slide"><span>Surface</span><input type="range" id="inside-morph" min="0" max="100" value="0" aria-label="From the surface to the inside"><span>Inside</span></label>
     <label class="slide"><span>Count 0</span><input type="range" id="inside-count" min="0" max="13952" value="13952" aria-label="Count of observer 0"><span>all</span></label>
@@ -566,6 +763,36 @@ def section(n, step):
     {more(step['id'], step['chips'])}
   </div>
 </section>"""
+
+
+def defects():
+    """From a defect to a particle: an opening with the three levels, then one step per level."""
+    levels = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in LEVELS)
+    out = [f"""
+<section class="part" id="excitations" aria-labelledby="excitations-h">
+  <div class="head">
+    <p class="kicker">From a defect to a particle</p>
+    <h2 id="excitations-h">How a defect shows up as a particle</h2>
+    <p class="lead">{e(DEFECT_LEAD)}</p>
+    <ol class="levels">{levels}</ol>
+  </div>
+</section>"""]
+    for k, step in enumerate(DEFECT_STEPS):
+        tags = "".join(f'<span class="kind k-{kind}">{e(t)}</span>' for kind, t in step["tags"])
+        out.append(f"""
+<section class="step" id="{step['id']}" aria-labelledby="{step['id']}-h">
+  <div class="head">
+    <p class="kicker">From a defect to a particle <span>· {k + 1} of 3</span></p>
+    <h2 id="{step['id']}-h">{e(step['title'])}</h2>
+    <p class="lead">{e(step['lead'])}</p>
+    <p class="level"><span class="lv">{e(step['level'])}</span>{tags}</p>
+  </div>
+  <div class="stage {step.get('stage', '')}"><canvas role="img"{' tabindex="0"' if step['id'] == 'excite' else ''} aria-label="{e(step['label'])}"></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">{CONTROLS[step['id']]}
+    {more(step['id'], step['chips'])}
+  </div>
+</section>""")
+    return "".join(out)
 
 
 def ledger():
@@ -652,8 +879,10 @@ def structured():
             "description": DESCRIPTION, "inLanguage": "en", "isAccessibleForFree": True,
             "learningResourceType": "Interactive explainer", "image": SITE + "og.jpg",
             "about": {"@id": "https://floatingpragma.ai/oph/#oph"}, "publisher": {"@id": "https://floatingpragma.ai/#org"},
-            "isBasedOn": [PAPER, GAUGE, FLAGSHIP, SPACETIME, LAW + "SPEC.md"],
+            "isBasedOn": [PAPER, GAUGE, FLAGSHIP, SPACETIME, OBSERVERS, LAW + "SPEC.md"],
             "hasPart": [{"@type": "WebPageElement", "name": s["title"], "url": SITE + "#" + s["id"]} for s in STEPS]
+            + [{"@type": "WebPageElement", "name": "From a defect to a particle", "url": SITE + "#excitations"}]
+            + [{"@type": "WebPageElement", "name": s["title"], "url": SITE + "#" + s["id"]} for s in DEFECT_STEPS]
             + [{"@type": "WebPageElement", "name": "Where particles live", "url": SITE + "#live"},
                {"@type": "WebPageElement", "name": "What is known, what is open", "url": SITE + "#open"}],
             "citation": [{"@type": "ScholarlyArticle", "name": f"{t}: {a}", "url": u} for t, cites, *_ in ORIGINS for a, u in cites],
@@ -674,9 +903,10 @@ SYMBOLS = """<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 
 def page():
     rail = "".join(f'<a href="#{s["id"]}" data-step="{s["id"]}"><span>{e(s["title"])}</span></a>' for s in STEPS)
+    rail += "".join(f'<a href="#{s["id"]}" data-step="{s["id"]}"><span>{e(s["title"])}</span></a>' for s in DEFECT_STEPS)
     rail += '<a href="#live" data-step="live"><span>Where particles live</span></a>'
     rail += '<a href="#open" data-step="open"><span>Known and open</span></a>'
-    dialogs = "".join(dialog(s["id"], s["title"], s["plain"], s["precise"], s.get("scope")) for s in STEPS)
+    dialogs = "".join(dialog(s["id"], s["title"], s["plain"], s["precise"], s.get("scope")) for s in STEPS + DEFECT_STEPS)
     dialogs += dialog("live", "Where particles live", [
         "An observer on the screen is like someone at a pond who sees only the ripples. The patch around it holds "
         "everything it has heard, and read in the right way it shows a ball of space around the observer.",
@@ -697,7 +927,7 @@ def page():
     ], OPEN_PRECISE, "In the archived run every contact is served once. The free evolution of the pairs and of the "
        "nine is started, shielded and repeated by hand. A complete group of cells has to enter it by the law's own "
        "process for these patterns to be excitations of the running model.")
-    sections = "".join(section(i + 1, s) for i, s in enumerate(STEPS))
+    sections = "".join(section(i + 1, s) for i, s in enumerate(STEPS)) + defects()
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -794,9 +1024,12 @@ def redirect():
 def recorded():
     """The digests of the recorded spheres that the browser checks its own pass against."""
     fixture = json.loads((ROOT / "tools/fixtures/law.json").read_text())
-    level = fixture["levels"]["2"]
-    return ("// Written by tools/build_page.py from tools/fixtures/law.json: the recorded sphere of 320 cells.\n"
-            f"export const RECORDED = {json.dumps(dict(seed=2026120113, level=2, start=level['start'], end=level['end'], contacts=level['contacts']))};\n")
+    levels = {k: dict(seed=2026120113, level=int(k), start=v["start"], end=v["end"], contacts=v["contacts"])
+              for k, v in fixture["levels"].items() if k in ("2", "3", "4")}
+    return ("// Written by tools/build_page.py from tools/fixtures/law.json: the recorded complete spheres of 320, 1,280 and "
+            "5,120 cells.\n"
+            f"export const LEVELS = {json.dumps(levels)};\n"
+            "export const RECORDED = LEVELS[2];\n")
 
 
 def main():
@@ -813,6 +1046,7 @@ def main():
     (WEB / "CNAME").write_text("particles.floatingpragma.ai\n")
     (WEB / ".nojekyll").write_text("")
     steps = "\n".join(f"- [{s['title']}]({SITE}#{s['id']}): {s['lead']}" for s in STEPS)
+    defect_steps = "\n".join(f"  - [{s['level']}: {s['title']}]({SITE}#{s['id']}): {s['lead']}" for s in DEFECT_STEPS)
     (WEB / "llms.txt").write_text(f"""# How particles work in Observer Patch Holography
 
 > {DESCRIPTION}
@@ -823,6 +1057,8 @@ shows step by step how the lasting patterns of that law work and what observers 
 
 ## Steps
 {steps}
+- [From a defect to a particle]({SITE}#excitations): {DEFECT_LEAD}
+{defect_steps}
 - [Where particles live]({SITE}#live)
 - [What is known, what is open]({SITE}#open)
 

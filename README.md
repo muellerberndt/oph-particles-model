@@ -16,6 +16,19 @@ runs in the browser.
 6. **From the surface to the inside.** The patch around an observer is its history, read as a quantum field. The same
    records, read by that observer, give a ball of space around itself, and the pattern appears there at a range and a
    bearing.
+
+**From a defect to a particle.** Three pictures, one for each level of description, each labelled with its standing.
+
+- **1 · Substrate.** A sphere of 1,280 or 5,120 cells starts uniformly random and runs one pass of the law in the
+  browser, checked against the recorded sphere. What stays is marked: the charges, the pairs 0 and −1 a double evens
+  out into, and the singles a coin moves whole. Tap a cell: the notes on its three seams equal the change of its charge.
+- **2a · Observer measurements and effective fields.** The patch of observer P, its history read as a field in two
+  directions of space and one of time, holds the pair of step 4 as a source with whole-unit flux. What P can expect of
+  the pair is a state. A reading follows Born's rule and Lüders' rule, and one copied record stops the swing.
+- **2b · Shared reconstruction.** Observers P and Q each grow a ball of space, one shell per tick of its own count. With
+  one observer's count alone the pair lies anywhere in that observer's ball. Once both hold their records, it sits at
+  one place they share.
+
 7. **What is known, what is open.** What observers read from their records, and the comparison that would decide each
    open question.
 

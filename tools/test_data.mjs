@@ -83,4 +83,52 @@ for (const level of [1, 2, 3]) {
     assert.equal(tri[c].filter((a) => tri[d].some((b) => same(a, b))).length, 2, `shared corners ${c}:${s}`);
   }
 }
-console.log('data tests pass: nine cells, patch and rings, counts, sphere seams');
+
+// From a defect to a particle, 1 · Substrate: on the recorded spheres of 1,280 and 5,120 cells the pass keeps the three
+// totals, the notes on every cell's seams add up to the charge that crossed into it, and the pairs from a double, the
+// singles moved by a coin and the pairs left over are those of the fixture.
+const excite = await import('../web/js/excite.js');
+const { LEVELS } = await import('../web/js/recorded.js');
+const fixture = read('fixtures/law.json');
+for (const level of [3, 4]) {
+  const p = law.prepare(level, LEVELS[level].seed), { end, log } = law.pass(p), seam = excite.seamsOf(p.cells, log);
+  assert.deepEqual(excite.totals(end), excite.totals(p.start), `totals at level ${level}`);
+  for (let i = 0; i < p.cells; i++) assert.equal(seam[3 * i] + seam[3 * i + 1] + seam[3 * i + 2], law.CHARGE[end[i]] - law.CHARGE[p.start[i]], `notes of cell ${i}`);
+  const ev = excite.events(log, end), want = fixture.levels[String(level)];
+  assert.equal(ev.births.length, want.equal_strict_odd[1], `pairs from a double at level ${level}`);
+  assert.equal(ev.moves.length, want.exchanges, `singles moved at level ${level}`);
+  assert.equal(ev.left.length, want.strict_left, `full beside empty left at level ${level}`);
+  for (const x of ev.births) assert.deepEqual([x.left, x.right].sort(), [4, 5]);
+}
+
+// 2a: the bookkeeping. A state on the two orders, one visit at a time, gives the theorem's rate left unread and after
+// one unread copy after visit 1; a sharp reading leaves the state sure of its answer.
+const book = await import('../web/js/patch.js');
+let free = book.PURE, copied = book.PURE;
+for (let n = 1; n <= 300; n++) {
+  free = book.visit(free); copied = book.visit(copied); if (n === 1) copied = book.dephase(copied);
+  close(book.changed(free), law.swapped(3, n), 1e-12, `unread rate at visit ${n}`);
+  close(book.changed(copied), law.swappedAfterCopy(3, n), 1e-12, `copied rate at visit ${n}`);
+  close(free[0][0][0] + free[1][1][0], 1, 1e-12, 'trace one');
+  assert.ok(Math.hypot(...copied[0][1]) < 0.001, 'one copy leaves almost no coherence');
+}
+for (const k of [0, 1]) close(book.changed(book.visit(book.project(k))), k ? 1 - law.swapped(3, 1) : law.swapped(3, 1), 1e-12, `swing restarts after a record ${k}`);
+
+// 2b: the balls. The fourteen corners of the ball of radius one lie on it, its twelve faces meet in 24 edges, every
+// sample home lies in the ball of each observer at its count, and the pair is at counts 9,154 and 6,936.
+const bulk = await import('../web/js/bulk.js');
+// The drawn ball at count t is the shadow of the cube |y_i| ≤ t: back from the frame, Hᵀu is y up to a common shift,
+// so u lies in it when the four entries of Hᵀu spread over at most 2t.
+const H4 = (u, i) => [[1, -1, 1, -1], [1, 1, -1, -1], [1, -1, -1, 1]].reduce((s, r, k) => s + r[i] * u[k] / 2, 0);
+assert.equal(bulk.CORNERS.length, 14); assert.equal(bulk.EDGES.length, 24);
+for (const c of bulk.CORNERS) close(Math.hypot(...c), Math.hypot(...c) > 1.9 ? 2 : Math.sqrt(3), 1e-12, 'corner of the regular solid');
+close(Math.hypot(...bulk.frame([1, 1, 1, 1])), 0, 1e-12, 'the frame forgets the common shift');
+const P0 = inside.observers[0].lift, Q0 = inside.observers[4].lift, vQ = place(Q0, P0).xyz;
+for (const h of inside.homes) {
+  const l = h.slice(2, 6), v = place(l, P0).xyz;
+  assert.ok(bulk.rho(v) <= place(l, P0).count, 'home in the ball of P');
+  for (const [a, b] of [[l, P0], [l, Q0]]) { const u = bulk.frame(a.map((x, i) => x - b[i])); const t = place(a, b).count; const w = [0, 1, 2, 3].map((i) => H4(u, i)); assert.ok((Math.max(...w) - Math.min(...w)) / 2 <= t + 1e-9, 'home in the drawn ball'); }
+  assert.ok(bulk.rho(v.map((x, i) => x - vQ[i])) <= place(l, Q0).count, 'home in the ball of Q');
+}
+assert.deepEqual([inside.pair[0].counts[0], inside.pair[0].counts[4]], [9154, 6936]);
+console.log('data tests pass: nine cells, patch and rings, counts, sphere seams, defects, bookkeeping, balls');
