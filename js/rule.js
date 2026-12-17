@@ -18,7 +18,7 @@ export function mount(section) {
   function start(newSeed) {
     seed = newSeed; run = { p: prepare(LEVEL, seed) }; run.out = pass(run.p);
     label = Uint8Array.from(run.p.start); step = 0; clock = 0; counts.fill(0); recent = []; strictLeft = [];
-    status.textContent = seed === RECORDED.seed ? 'Recorded start · 320 cells · uniformly random' : 'New start · 320 cells · same chances';
+    status.textContent = seed === RECORDED.seed ? 'Recorded start · 320 cells · uniformly random' : 'Random start · 320 cells · same chances';
     paintCounts();
     if (!motion.on) finish(); else wake();
   }
@@ -110,7 +110,7 @@ export function mount(section) {
     },
   });
   section.querySelector('#rule-again').addEventListener('click', () => start(seed));
-  section.querySelector('#rule-new').addEventListener('click', () => start((Math.random() * 2 ** 31) >>> 0));
+  section.querySelector('#rule-random').addEventListener('click', () => start((Math.random() * 2 ** 31) >>> 0));
   start(RECORDED.seed);
   view.fit();
   return scene;
