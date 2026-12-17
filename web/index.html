@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How particles work · Observer Patch Holography</title>
+<link rel="canonical" href="https://particles.floatingpragma.ai/">
+<meta name="description" content="A visual explainer. Cells on a sphere compare notes with their three neighbours by one fixed rule, the reciprocal seam law. What repair cannot remove, observers keep finding: the particles. The rule runs in your browser.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pragma Research">
+<meta property="og:title" content="How particles work">
+<meta property="og:description" content="A visual explainer. Cells on a sphere compare notes with their three neighbours by one fixed rule, the reciprocal seam law. What repair cannot remove, observers keep finding: the particles. The rule runs in your browser.">
+<meta property="og:url" content="https://particles.floatingpragma.ai/">
+<meta property="og:image" content="https://particles.floatingpragma.ai/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sphere of cells that compare notes with their neighbours, and two charges that keep a beat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How particles work">
+<meta name="twitter:description" content="A visual explainer. Cells on a sphere compare notes with their three neighbours by one fixed rule, the reciprocal seam law. What repair cannot remove, observers keep finding: the particles. The rule runs in your browser.">
+<meta name="twitter:image" content="https://particles.floatingpragma.ai/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/law.js">
+<link rel="modulepreload" href="js/rule.js">
+<script>(function(){var r={"journey":"rule","universe":"rule","carrier":"rule","observer":"rule","zoom":"rule","screen":"rule","lab":"rule","help":"rule","defects":"leftover","lattice":"leftover","classes":"charge","decoder":"charge","particles":"charge","readout":"beat","nowave":"beat","detector":"beat","field":"beat","space":"inside","cosmos":"inside","map":"inside","data":"open","matches":"open","results":"open","masses":"open","openwave":"open","constructions":"open","equations":"open","cosmology":"open","leptons":"open","hadrons":"open","spectrum":"open","story":"rule","findings":"open"},p=new URLSearchParams(location.search).get('page');if(p!==null){var t=r[p]||'rule';history.replaceState(null,'',location.pathname+(t==='rule'?'':'#'+t));}})();</script>
+<script src="fp-analytics.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["WebPage", "LearningResource"], "@id": "https://particles.floatingpragma.ai/#page", "url": "https://particles.floatingpragma.ai/", "name": "How particles work · Observer Patch Holography", "description": "A visual explainer. Cells on a sphere compare notes with their three neighbours by one fixed rule, the reciprocal seam law. What repair cannot remove, observers keep finding: the particles. The rule runs in your browser.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "Interactive explainer", "image": "https://particles.floatingpragma.ai/og.jpg", "about": {"@id": "https://floatingpragma.ai/oph/#oph"}, "publisher": {"@id": "https://floatingpragma.ai/#org"}, "isBasedOn": ["https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf", "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md"], "hasPart": [{"@type": "WebPageElement", "name": "How particles work", "url": "https://particles.floatingpragma.ai/#rule"}, {"@type": "WebPageElement", "name": "What repair cannot remove", "url": "https://particles.floatingpragma.ai/#leftover"}, {"@type": "WebPageElement", "name": "Read from outside", "url": "https://particles.floatingpragma.ai/#charge"}, {"@type": "WebPageElement", "name": "A particle keeps a beat", "url": "https://particles.floatingpragma.ai/#beat"}, {"@type": "WebPageElement", "name": "Larger bodies", "url": "https://particles.floatingpragma.ai/#bodies"}, {"@type": "WebPageElement", "name": "From the surface to the inside", "url": "https://particles.floatingpragma.ai/#inside"}, {"@type": "WebPageElement", "name": "What is known, what is open", "url": "https://particles.floatingpragma.ai/#open"}], "citation": [{"@type": "ScholarlyArticle", "name": "The holographic principle: 't Hooft 1993", "url": "https://arxiv.org/abs/gr-qc/9310026"}, {"@type": "ScholarlyArticle", "name": "The holographic principle: Susskind 1995", "url": "https://arxiv.org/abs/hep-th/9409089"}, {"@type": "ScholarlyArticle", "name": "Anyons and topological defects as particles: Kitaev 2003", "url": "https://arxiv.org/abs/quant-ph/9707021"}, {"@type": "ScholarlyArticle", "name": "Anyons and topological defects as particles: Levin and Wen 2005", "url": "https://arxiv.org/abs/cond-mat/0404617"}, {"@type": "ScholarlyArticle", "name": "Braided preons: Bilson-Thompson 2005", "url": "https://arxiv.org/abs/hep-ph/0503213"}, {"@type": "ScholarlyArticle", "name": "Emergent gauge fields: Wen 2002", "url": "https://arxiv.org/abs/hep-th/0109120"}], "sameAs": ["https://github.com/muellerberndt/oph-particles-model"]}, {"@type": "Organization", "@id": "https://floatingpragma.ai/#org", "name": "Pragma Research", "url": "https://floatingpragma.ai/", "email": "info@floatingpragma.ai", "logo": "https://floatingpragma.ai/apple-touch-icon.png"}, {"@type": "CreativeWork", "@id": "https://floatingpragma.ai/oph/#oph", "name": "Observer Patch Holography", "alternateName": ["OPH", "Observer-Patch Holography"], "url": "https://floatingpragma.ai/oph/", "creator": {"@id": "https://floatingpragma.ai/#org"}, "sameAs": ["https://github.com/FloatingPragma/observer-patch-holography", "https://philpapers.org/rec/MUEFOC"]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="caret" viewBox="0 0 15 14"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></symbol>
+  <g id="tri-l"><path d="M2 13 L17 3 L17 23 Z"/></g><g id="tri-r"><path d="M34 13 L19 3 L19 23 Z"/></g>
+  <g id="pair-11"><use href="#tri-l" class="s1"/><use href="#tri-r" class="s1"/></g>
+  <g id="pair-20"><use href="#tri-l" class="s2"/><use href="#tri-r" class="s0"/></g>
+  <g id="pair-10"><use href="#tri-l" class="s1"/><use href="#tri-r" class="s0"/></g>
+  <g id="pair-coin"><use href="#tri-l" class="sc"/><use href="#tri-r" class="sc"/><circle cx="18" cy="13" r="4.2" class="coin"/></g>
+  <g id="arrow"><path d="M2 13 H12 M8.5 9.5 L12 13 L8.5 16.5" class="ar"/></g>
+</defs></svg>
+<a class="skip" href="#rule">Skip to the explainer</a>
+<header class="top">
+  <a class="brand" href="https://floatingpragma.ai/" aria-label="Pragma Research"><svg viewBox="0 0 15 14" aria-hidden="true"><use href="#caret"/></svg></a>
+  <a class="brand" href="#rule">Particles <small>Observer Patch Holography</small></a>
+  <span class="grow"></span>
+  <nav aria-label="Backing">
+    <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper</a>
+    <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md" target="_blank" rel="noopener">Law</a>
+    <a href="https://ldc.floatingpragma.ai/" target="_blank" rel="noopener">Collider</a>
+  </nav>
+  <button type="button" id="motion" aria-pressed="false" aria-label="Pause all motion" title="Pause all motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="play" d="M4.5 2.5v11l9-5.5z"/></svg></button>
+</header>
+<nav class="rail" aria-label="Steps"><a href="#rule" data-step="rule"><span>How particles work</span></a><a href="#leftover" data-step="leftover"><span>What repair cannot remove</span></a><a href="#charge" data-step="charge"><span>Read from outside</span></a><a href="#beat" data-step="beat"><span>A particle keeps a beat</span></a><a href="#bodies" data-step="bodies"><span>Larger bodies</span></a><a href="#inside" data-step="inside"><span>From the surface to the inside</span></a><a href="#open" data-step="open"><span>Known and open</span></a></nav>
+<main>
+
+<section class="step" id="rule" aria-labelledby="rule-h">
+  <div class="head">
+    <p class="kicker">Observer Patch Holography</p>
+    <h1 id="rule-h">How particles work</h1>
+    <p class="lead">The screen starts uniformly random, which is to say from nothing. Its cells compare notes with their three neighbours and repair by one fixed rule. Particles are what repair cannot remove.</p>
+  </div>
+  <div class="stage "><canvas role="img" aria-label="A sphere of 320 cells, each empty, with one unit or with two. Pairs of neighbouring cells light up as they compare their stocks, and the stocks even out."></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">
+    <ul class="rules" aria-label="The rule">
+      <li data-rule="0"><svg viewBox="0 0 92 26" aria-hidden="true"><use href="#pair-11"/><use href="#arrow" x="40"/><use href="#pair-11" x="56"/></svg><span>Equal: both stay.</span><b>0</b></li>
+      <li data-rule="2"><svg viewBox="0 0 92 26" aria-hidden="true"><use href="#pair-20"/><use href="#arrow" x="40"/><use href="#pair-11" x="56"/></svg><span>Full beside empty: one each.</span><b>0</b></li>
+      <li data-rule="1"><svg viewBox="0 0 92 26" aria-hidden="true"><use href="#pair-10"/><use href="#arrow" x="40"/><use href="#pair-coin" x="56"/></svg><span>One apart: a fair coin decides.</span><b>0</b></li>
+    </ul>
+    <p class="status" id="rule-status" aria-live="polite"></p>
+    <div class="actions"><button type="button" class="btn" id="rule-again">Run again</button><button type="button" class="btn" id="rule-new">New start</button></div>
+    <div class="more"><button type="button" class="q" data-open="rule-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md#primary" target="_blank" rel="noopener">The rule</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper</a><a class="chip" href="https://ldc.floatingpragma.ai/v5/?mode=screen" target="_blank" rel="noopener">Watch in the Collider</a></div>
+  </div>
+</section>
+<section class="step" id="leftover" aria-labelledby="leftover-h">
+  <div class="head">
+    <p class="kicker">Step 2 <span>of 7</span></p>
+    <h2 id="leftover-h">What repair cannot remove</h2>
+    <p class="lead">A double beside an empty cell evens out into a pair with charges 0 and −1. A single unit cannot be halved, so it moves whole, by a coin.</p>
+  </div>
+  <div class="stage "><canvas role="img" aria-label="A line of cells: a double and eight empty cells. The contacts are served outward. The double becomes a pair of single cards, and one single travels along the line by coin tosses. A histogram collects how far it went, against the proved chances one half, one quarter, one eighth."></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">
+    <p class="status" id="leftover-status" aria-live="off"></p>
+    <div class="actions"><button type="button" class="btn" id="leftover-many">Run 1,000 times</button></div>
+    <div class="more"><button type="button" class="q" data-open="leftover-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, sections 4 to 6</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/FOUNDATIONS.md#randomness" target="_blank" rel="noopener">Level 202 counts</a></div>
+  </div>
+</section>
+<section class="step" id="charge" aria-labelledby="charge-h">
+  <div class="head">
+    <p class="kicker">Step 3 <span>of 7</span></p>
+    <h2 id="charge-h">Read from outside</h2>
+    <p class="lead">Every card that crosses a seam leaves a note there. The notes around any ring add up to the charge inside, so the neighbours know a charge without seeing the card.</p>
+  </div>
+  <div class="stage "><canvas role="img" tabindex="0" aria-label="A patch of triangular cells with cards. Neighbours write by the law in random order and cards move. A ring marks a region; the outward seam readings on its rim add up to the charge of the cards inside. Drag the ring, or focus the picture and use the arrow keys and plus and minus."></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">
+    <div class="equation">
+      <div><span>Notes on the ring</span><b id="ring-rim">0</b></div><i aria-hidden="true">=</i><div><span>Charge inside</span><b id="ring-in">0</b></div>
+    </div>
+    <div class="more"><button type="button" class="q" data-open="charge-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 4</a><a class="chip" href="https://ldc.floatingpragma.ai/v5/particles-leptons.html#charge-test" target="_blank" rel="noopener">Charge test in the Collider</a></div>
+  </div>
+</section>
+<section class="step" id="beat" aria-labelledby="beat-h">
+  <div class="head">
+    <p class="kicker">Step 4 <span>of 7</span></p>
+    <h2 id="beat-h">A particle keeps a beat</h2>
+    <p class="lead">Two neighbours hold unlike charges and may trade them while nobody notes it. Their readings swing between the two orders and never settle. One ignored copy of the order stops the swing.</p>
+  </div>
+  <div class="stage two"><canvas role="img" aria-label="Above: two cells with charges −1 and 0, each card drawn as strongly as the chance to find it there, a clock hand that turns a little more than a quarter per visit, and the chance that cell A finds its charge changed at the last visits, left unread and with one copy. Below: the simulated rates of all 352 archived pairs, by charge difference and visit."></canvas><canvas role="img" aria-label="The simulated rates of the 352 archived pairs. Hover a dot for its values."></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="What happens to the order">
+      <button type="button" data-arm="free" aria-pressed="true">Left unread</button>
+      <button type="button" data-arm="copy" aria-pressed="false">Order copied once</button>
+    </div>
+    <p class="status" id="beat-status" aria-live="off"></p>
+    <div class="actions"><button type="button" class="btn" id="beat-start">From visit 0</button><button type="button" class="btn" id="beat-257">Visit 257</button><button type="button" class="btn" id="beat-far">Ten billion visits on</button></div>
+    <div class="more"><button type="button" class="q" data-open="beat-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 7</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PairWindow.lean" target="_blank" rel="noopener">Lean proof</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PAIR_WINDOW.md" target="_blank" rel="noopener">352 pairs</a><a class="chip" href="https://ldc.floatingpragma.ai/v5/?mode=world&amp;view=replays&amp;study=paired-charge" target="_blank" rel="noopener">Replay in the Collider</a></div>
+  </div>
+</section>
+<section class="step" id="bodies" aria-labelledby="bodies-h">
+  <div class="head">
+    <p class="kicker">Step 5 <span>of 7</span></p>
+    <h2 id="bodies-h">Larger bodies</h2>
+    <p class="lead">Nine cells trade their cards unread. Every reading comes out differently, and the averages keep one shape: a positive centre, two negative shells and a positive rim.</p>
+  </div>
+  <div class="stage "><canvas role="img" aria-label="Nine cells in a row with cards that change at every reading. Arcs mark readings with two positive cards at each of three distances from the centre. Bars show the average charge of each cell, and dots the average of the readings taken so far."></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Which body">
+      <button type="button" data-body="N" aria-pressed="true">Neutral</button>
+      <button type="button" data-body="P" aria-pressed="false">Charge +1</button>
+    </div>
+    <p class="status" id="bodies-status" aria-live="off"></p>
+    <div class="actions"><button type="button" class="btn" id="bodies-many">Take 1,000 readings</button></div>
+    <div class="more"><button type="button" class="q" data-open="bodies-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_14/README.md" target="_blank" rel="noopener">Charge profile</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_13/projected_split.md" target="_blank" rel="noopener">Three distances</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_14/REVIEW.md" target="_blank" rel="noopener">Review</a></div>
+  </div>
+</section>
+<section class="step" id="inside" aria-labelledby="inside-h">
+  <div class="head">
+    <p class="kicker">Step 6 <span>of 7</span></p>
+    <h2 id="inside-h">From the surface to the inside</h2>
+    <p class="lead">On the screen there are only records. An observer reads the same records as a ball of space around itself, and the pattern appears there, at a range and a bearing.</p>
+  </div>
+  <div class="stage tall"><canvas role="img" aria-label="Thousands of homes, first where they are stored on the surface, then at the places that observer 0 reconstructs from its counts. The homes heard of by a given count form a ball that grows with the count. The beating pair of step 4 is marked."></canvas><div class="tip" hidden></div></div>
+  <div class="ctrl">
+    <label class="slide"><span>Surface</span><input type="range" id="inside-morph" min="0" max="100" value="0" aria-label="From the surface to the inside"><span>Inside</span></label>
+    <label class="slide"><span>Count 0</span><input type="range" id="inside-count" min="0" max="13952" value="13952" aria-label="Count of observer 0"><span>all</span></label>
+    <div class="actions">
+      <div class="seg" role="group" aria-label="Whose view">
+        <button type="button" data-view="0" aria-pressed="true">Observer 0</button>
+        <button type="button" data-view="4" aria-pressed="false">Observer B</button>
+      </div>
+      <button type="button" class="btn" id="inside-grow">Grow the ball</button>
+    </div>
+    <p class="status" id="inside-status" aria-live="off"></p>
+    <div class="more"><button type="button" class="q" data-open="inside-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/InsideOut.lean" target="_blank" rel="noopener">Lean: change of observer</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/README.md" target="_blank" rel="noopener">Reading</a><a class="chip" href="https://ldc.floatingpragma.ai/v5/?mode=world&amp;view=sky" target="_blank" rel="noopener">Reconstructed space in the Collider</a></div>
+  </div>
+</section>
+
+<section class="step last" id="open" aria-labelledby="open-h">
+  <div class="head">
+    <p class="kicker">Step 7 <span>of 7</span></p>
+    <h2 id="open-h">What is known, what is open</h2>
+    <p class="lead">What observers of this law read from their records, and which comparisons are missing.</p>
+    <div class="more"><button type="button" class="q" data-open="open-why" aria-label="Explanation and sources" title="Explanation and sources">?</button><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 9</a><a class="chip" href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SCORECARD.md" target="_blank" rel="noopener">Scorecard</a></div>
+  </div>
+  <div class="ledger">
+    <section class="read" aria-label="Read from the records"><h3>Read from the records</h3><ul><li><div><b>Charge</b><p>Neighbours read −1, 0 and +⅓ from the seams around a pattern. The law declares the values.</p></div></li>
+<li><div><b>Order of exchange</b><p>Left unread, two unlike neighbours keep both orders, and their readings show it at every later visit.</p></div></li>
+<li><div><b>Persistence</b><p>The beat outlasts every wait. Proved, and read on continuations of 352 archived pairs.</p></div></li>
+<li><div><b>Age</b><p>The partner&#x27;s rate names the number of visits since the pair was left alone.</p></div></li>
+<li><div><b>Shape</b><p>Nine cells keep one charge profile: positive centre, two negative shells, positive rim.</p></div></li></ul></section>
+    <section class="open" aria-label="Open"><h3>Open</h3><ul><li><div><b>Rest mass</b><p>Not known for any of these patterns. A rest mass is read from how a lasting pattern moves freely through the reconstructed space, on clocks and rulers that observers have calibrated. That takes a sphere far too large to simulate whole.</p></div></li>
+<li><div><b>Motion through space</b><p>Counts are ranges in contacts. Missing: one independent ruler and one clock that separated observers share.</p></div></li>
+<li><div><b>A start of its own</b><p>The free evolution of the pairs and the nine is started, shielded and repeated by hand. Missing: a complete group of cells that enters it by the law&#x27;s own process.</p></div></li>
+<li><div><b>Spin</b><p>Missing: a two-level record at fixed charge that an observer&#x27;s own turns move, with a sign after one full turn and none after two.</p></div></li>
+<li><div><b>Families</b><p>Missing: a record that tells a second and a third copy apart at equal charges.</p></div></li>
+<li><div><b>Light</b><p>Missing: a signal that runs with no charge, has two transverse directions and is timed by separated receivers.</p></div></li>
+<li><div><b>Names</b><p>The charges are those of the electron, the neutrino and the down antiquark, and the match is one of charges only. A name needs spin, families and light first.</p></div></li></ul></section>
+  </div>
+</section>
+
+<section class="origins" id="origins" aria-labelledby="origins-h">
+  <h2 id="origins-h">Where these ideas come from</h2>
+  <p class="lead">OPH builds on established work. What it adds: the particles are stable defects of one fixed repair
+  law on the observers' screen, and everything known about them is a reading that observers take from their records.</p>
+  <ul><li><h3>The holographic principle</h3><p class="cite"><a href="https://arxiv.org/abs/gr-qc/9310026" target="_blank" rel="noopener">&#x27;t Hooft 1993</a> · <a href="https://arxiv.org/abs/hep-th/9409089" target="_blank" rel="noopener">Susskind 1995</a></p><p>What happens in a region can be described by data on its boundary, about one bit per Planck area.</p><p class="here">Here the boundary is the screen of cells, and each observer reads its own ball of space from the records stored there. <a href="#inside">See the step</a></p></li><li><h3>Anyons and topological defects as particles</h3><p class="cite"><a href="https://arxiv.org/abs/quant-ph/9707021" target="_blank" rel="noopener">Kitaev 2003</a> · <a href="https://arxiv.org/abs/cond-mat/0404617" target="_blank" rel="noopener">Levin and Wen 2005</a></p><p>In a two-dimensional system, excitations that no local operation can remove behave as particles, and string-net condensation gives whole families of them.</p><p class="here">Here the lasting patterns are what one fixed repair law cannot remove from a screen that starts at random. <a href="#leftover">See the step</a></p></li><li><h3>Braided preons</h3><p class="cite"><a href="https://arxiv.org/abs/hep-ph/0503213" target="_blank" rel="noopener">Bilson-Thompson 2005</a></p><p>Quarks and leptons drawn as braids of three ribbons, with charges in thirds carried by twists.</p><p class="here">Here a charge in thirds is a note that neighbours read on the seams around a pattern, and a larger body is a group of cells whose readings keep one shape. <a href="#bodies">See the step</a></p></li><li><h3>Emergent gauge fields</h3><p class="cite"><a href="https://arxiv.org/abs/hep-th/0109120" target="_blank" rel="noopener">Wen 2002</a></p><p>Light can arise from the collective motion of a lattice model that contains no gauge field to begin with.</p><p class="here">Here every write keeps a Gauss law on the seams, so neighbours read the charge inside any ring. Light itself is still open. <a href="#charge">See the step</a></p></li></ul>
+</section>
+</main>
+<footer>
+  <p>One fixed rule, run by cells that do not think. Everything on this page is a reading of their records.</p>
+  <ul>
+    <li><a href="https://floatingpragma.ai/" target="_blank" rel="noopener">Pragma Research · floatingpragma.ai</a></li>
+    <li><a href="https://ldc.floatingpragma.ai/" target="_blank" rel="noopener">Large Defect Collider</a></li>
+    <li><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper: Particles from Observer Consistency</a></li>
+    <li><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/README.md" target="_blank" rel="noopener">The reciprocal seam law</a></li>
+    <li><a href="https://github.com/FloatingPragma/observer-patch-holography" target="_blank" rel="noopener">All papers, proofs and code</a></li>
+    <li><a href="https://github.com/muellerberndt/oph-particles-model" target="_blank" rel="noopener">Source of this page</a></li>
+  </ul>
+  <p class="contact">Contact: <a href="mailto:info@floatingpragma.ai">info@floatingpragma.ai</a></p>
+</footer>
+
+<dialog id="rule-why" aria-labelledby="rule-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="rule-why-h">How particles work</h2>
+  <h3>In plain words</h3>
+  <p>Every cell of the sphere holds nothing, one unit or two. At the start each cell draws its stock at random, and every one of the seven possible stocks is equally likely. Nobody has arranged anything.</p>
+<p>Then neighbours meet, each pair once, in a fixed order. Both write down both stocks. Equal stocks stay. A full cell beside an empty one ends with one unit each. When the two differ by one unit there is no fair way to split it, so a coin kept in the seam between them decides who holds the extra unit.</p>
+<p>The cells are the native observers, echosahedra: icosahedral cells with twelve ports, three of which lead to neighbours. They do not think. They read, compare, repair and write, and the laws are what their repairs leave. Whatever no comparison can even out stays, and the neighbours keep finding it.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-law">Declared</span><p>The rule, complete: seven stocks with loads (0, 1, 1, 1, 1, 1, 2) and charges (0, ⅓, ⅓, ⅓, 0, −1, −1), the three writes, and the seam reading E′ = E + q(u) − q(a) for the charge that crossed.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md#primary" target="_blank" rel="noopener">Specification</a></p></li>
+<li><span class="kind k-proved">Proved</span><p>Four plain requirements, that a repair be local, conserve the units, be fair to both ends and write down what it saw, leave one action on the loads: an equal split, or a fair coin for the odd unit. For each requirement dropped there is a rule that meets the other three.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/screen_microphysics_and_observer_synchronization.pdf" target="_blank" rel="noopener">Paper on the screen</a></p></li>
+<li><span class="kind k-lean">Machine-checked</span><p>Every order of service gives the same journals, on every finite sphere.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/Consensus.lean" target="_blank" rel="noopener">Consensus.lean</a></p></li>
+<li><span class="kind k-recorded">Recorded</span><p>One pass serves every contact once. On the four complete spheres of 80 to 5,120 cells it evens out 2, 10, 44 and 183 full-and-empty pairs and leaves 3, 9, 26 and 100 that met too early. The sphere shown is the second.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/README.md#four-complete-spheres" target="_blank" rel="noopener">Four complete spheres</a></p></li>
+<li><span class="kind k-test">Test of this page</span><p>This page runs the rule in your browser. From the recorded start it reaches the recorded end in every cell of all four spheres, with the same coins and seam readings as the Python law.</p><p class="links"><a href="https://github.com/muellerberndt/oph-particles-model/blob/main/web/js/law.js" target="_blank" rel="noopener">Port</a> <a href="https://github.com/muellerberndt/oph-particles-model/blob/main/tools/test_law.mjs" target="_blank" rel="noopener">Test</a></p></li>
+<li><span class="kind k-see">Look at it</span><p>The same pass, contact by contact, on spheres up to level 202.</p><p class="links"><a href="https://ldc.floatingpragma.ai/v5/?mode=screen" target="_blank" rel="noopener">Collider</a></p></li>
+</ul>
+  <h3>Scope</h3><p>A settled sphere has nothing left to repair. One pass comes close: the few full cells beside empty ones that are left are marked on the sphere when the pass ends.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<dialog id="leftover-why" aria-labelledby="leftover-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="leftover-why-h">What repair cannot remove</h2>
+  <h3>In plain words</h3>
+  <p>A cell with a double holds two cards. When it meets an empty cell the two share, one card each. The charge was −1 before, so it is −1 after, and of all the cards only a blank one and one of −1 add up to that. Who got which is written in the seam, and the law keeps both orders until someone reads it.</p>
+<p>Two neighbours with one card between them cannot share it. Giving it left is as even as giving it right, so a fair coin decides. Nobody pushes it. A leftover that cannot be shared wanders and takes its charge along.</p>
+<p>Every write keeps three totals: the colour number, the weak number and the charge. A region whose totals differ from zero can never be repaired into an empty one. That is selection in its plainest form: what repair can remove goes, what it cannot remove stays, and nothing has offspring.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-proved">Proved</span><p>What no repair can change: every write keeps the colour number, the weak number and the charge of the two ends. A region that nothing crosses keeps all three totals.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 4</a></p></li>
+<li><span class="kind k-proved">Proved</span><p>The only possible pair: a double and an empty cell become the upper single, charge 0, and the lower single, charge −1. If the pair looks the same under every weak rotation, its state is (|4,5⟩ − |5,4⟩)/√2.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 5</a></p></li>
+<li><span class="kind k-proved">Proved</span><p>The leftover moves whole. On a line of empty cells served outward, a single travels exactly k contacts with chance 2^−(k+1).</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 6</a></p></li>
+<li><span class="kind k-recorded">Recorded</span><p>The level 202 cut records 11,779,822 such splits. Of its coin tosses 71,534,086 kept the placement and 71,538,184 exchanged it.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/FOUNDATIONS.md#randomness" target="_blank" rel="noopener">Foundations</a></p></li>
+<li><span class="kind k-prepared">Prepared</span><p>Both orders of a split stay visible. On a line of five archived cells the first cell finds the charged member with probability 0.526510 when nothing is read, and 0.500000 when the seam was copied once and the copy thrown away.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/action/README.md" target="_blank" rel="noopener">The two orders</a></p></li>
+<li><span class="kind k-test">Test of this page</span><p>The line runs the law&#x27;s own write. The test of this page checks on 40 random spheres, with 4,000 writes each in random order, that the three totals never change.</p><p class="links"><a href="https://github.com/muellerberndt/oph-particles-model/blob/main/tools/test_law.mjs" target="_blank" rel="noopener">Test</a></p></li>
+</ul>
+  <h3>Scope</h3><p>The line is served once, outward, as in the proposition. The totals shown are those of the line.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<dialog id="charge-why" aria-labelledby="charge-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="charge-why-h">Read from outside</h2>
+  <h3>In plain words</h3>
+  <p>Each time a card crosses a seam, both neighbours note the charge that passed. A seam between two cells of the ring is read once from each side, with opposite signs, so it cancels. What is left is the rim, and the rim hears about every card that enters or leaves.</p>
+<p>So a ring of neighbours can work out what is inside without stepping in. No swap among the cards inside can change the total. Only a card that crosses the ring can, and then the ring has seen it.</p>
+<p>A charged region is an excitation in the plainest sense: its neighbours read a total that differs from zero at every later stage, where an empty region gives zero.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-proved">Proved</span><p>The neighbours know the charge. Every write keeps, at each end, the outward seam sum minus the charge. If the two agree at the start, then at every later stage and for every region the outward readings on its rim add up to the charge inside.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 4</a></p></li>
+<li><span class="kind k-prepared">Prepared</span><p>Five kinds of single were launched at seven positions on continuations of the level 202 archive. Observer 0 read the charge from its own records and a second observer checked it at seven later stops: −1, 0 and +⅓, and every withheld comparison agreed.</p><p class="links"><a href="https://ldc.floatingpragma.ai/v5/particles-leptons.html#charge-test" target="_blank" rel="noopener">Collider: charge test</a></p></li>
+<li><span class="kind k-law">Declared</span><p>The values −1, 0 and +⅓, their unit and their sign are part of the law. The readings return them and do not explain them. As a list of charges they are those of the electron, the neutrino and the down antiquark, and the match is one of charges only.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md#what-is-declared" target="_blank" rel="noopener">Specification</a></p></li>
+<li><span class="kind k-test">Test of this page</span><p>The patch starts with seam readings that balance every cell, runs the law&#x27;s write and recomputes both sides of the equation after every write.</p><p class="links"><a href="https://github.com/muellerberndt/oph-particles-model/blob/main/web/js/ring.js" target="_blank" rel="noopener">Code</a> <a href="https://github.com/muellerberndt/oph-particles-model/blob/main/tools/test_data.mjs" target="_blank" rel="noopener">Test</a></p></li>
+</ul>
+  <h3>Scope</h3><p>The writes on this patch run in random order, again and again. The theorem holds for every write in every order.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<dialog id="beat-why" aria-labelledby="beat-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="beat-why-h">A particle keeps a beat</h2>
+  <h3>In plain words</h3>
+  <p>Two neighbours hold different cards. At each visit they may swap. If every swap is noted, the cards are shuffled: after the first coin nobody without the note can say better than fifty-fifty who holds what, and later coins do not help.</p>
+<p>If nothing is noted, there are two ways to end with the cards in place: never swapped, and swapped and swapped back. In quantum theory these ways combine before the chance is taken. They reinforce at some visits and cancel at others, and the cards swing to and fro like a pendulum that nobody touches.</p>
+<p>The swing passes through fifty-fifty but cannot stay there: in the middle at one visit, it is near an end at the next. So the difference from the copied pair shows in every two visits, at visit ten as at visit ten billion. Because the two charges differ, the beat slips a little at every visit, and the partner can read off how many visits have passed.</p>
+<p>No reading follows a card between visits. A stable particle here is a pattern in the rhythm of the neighbours&#x27; records.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-proved">Proved</span><p>An unread pair never looks like a copied one. For charges q thirds apart, A finds its charge changed at visit n with chance p(n) = ½A(1 − cos nω). Among any three successive visits one differs from the copied pair, and for the charge differences of the law, one of any two differs by more than 0.34.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 7</a></p></li>
+<li><span class="kind k-lean">Machine-checked</span><p>The recurrence, the invariant, the bound of 0.34, and the statement that no three successive visits agree for any strength and step of the swing.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PairWindow.lean" target="_blank" rel="noopener">PairWindow.lean</a></p></li>
+<li><span class="kind k-proved">Proved</span><p>The partner dates the signal: the rates of successive visits are all different, so a rate reported without its visit fits exactly one visit.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 7</a></p></li>
+<li><span class="kind k-recorded">Recorded</span><p>352 closed pairs among 1,302,367 candidates on the level 202 cut: neighbouring singles with unlike charges, a zero seam between them and doubles all around. Their charges differ by ⅓, 1 and 1⅓ in 146, 60 and 146 pairs.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PAIR_SITES.md" target="_blank" rel="noopener">The pairs</a></p></li>
+<li><span class="kind k-prepared">Prepared</span><p>Each rate rests on 2^48 simulated copies, and every simulated rate lies within 0.0000002 of the theorem. The rates at visits 1 and 2 predict visits 103 and 257 for every pair, with a largest error of 0.0000253. With one copy after visit 1 that prediction fails at visit 257 for every pair. The pair shown, homes 1,510,228,861 and 1,510,228,858, finds its charge changed in 76.67 percent of copies at visit 257, and in 49.97 percent after one copy.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PAIR_WINDOW.md" target="_blank" rel="noopener">Late visits</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PAIR_AGE.md" target="_blank" rel="noopener">Dating</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/PAIR_INTERRUPTIONS.md" target="_blank" rel="noopener">Copying plans</a> <a href="data/pairs.json">Rates as JSON</a></p></li>
+<li><span class="kind k-supplied">Supplied</span><p>The free evolution after the pass is a declared part of the model. Its start, the fixed surroundings and the fresh copies for repeated trials are put in by hand.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md#release-and-detection" target="_blank" rel="noopener">Release in the specification</a></p></li>
+<li><span class="kind k-see">Look at it</span><p>The pairs in the world that seven observers reconstruct.</p><p class="links"><a href="https://ldc.floatingpragma.ai/v5/?mode=world&amp;view=replays&amp;study=paired-charge" target="_blank" rel="noopener">Collider replay</a></p></li>
+</ul>
+  <h3>Scope</h3><p>At a single visit the gap can be small, as for charges ⅓ apart at visit 257; at visits 256 and 258 it exceeds 0.34.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<dialog id="bodies-why" aria-labelledby="bodies-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="bodies-why-h">Larger bodies</h2>
+  <h3>In plain words</h3>
+  <p>Nine neighbouring homes of the level 202 sphere hold six cards of +⅓, two in each colour, and three weak cards. In the neutral body these are one card of 0 and two of −1; the other body holds two of 0 and one of −1 and has charge +1. The cards trade unread, and each flash is one reading of all nine on a fresh copy.</p>
+<p>No two readings need agree, yet the averages hold still, at every count. An even mixture of the same cards would give zero at every cell of the neutral body, so the shape comes from the way the cards move together.</p>
+<p>If the body were two separate groups with whole charges, each at its own distances from the centre, some set of distances would hold exactly three positive cards. A reading with two positives at each of three distances has no such set. About one reading in twenty of the neutral body looks like that.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-prepared">Prepared</span><p>The charge of the neutral nine by shell: centre +0.008564, then −0.239672 and −0.299705, then +0.149821 and a rim of +0.380992. The same at every count. Copying the sign of one seam into an unread register turns the centre to −0.085469.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_14/README.md" target="_blank" rel="noopener">Reading</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_14/REVIEW.md" target="_blank" rel="noopener">Review</a></p></li>
+<li><span class="kind k-prepared">Prepared</span><p>Two positives at each of three distances exclude every split into two groups with whole charges at separate distances, also an entangled one. The neutral body gives such a reading with chance 0.0506, the charged one with 0.0790.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_13/projected_split.md" target="_blank" rel="noopener">Reading</a></p></li>
+<li><span class="kind k-prepared">Prepared</span><p>An electric reading of the neutral body of 0.810; any division of its six positives into independent fragments needs more than 0.820.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_13/fragment_floor.md" target="_blank" rel="noopener">Reading</a></p></li>
+<li><span class="kind k-recorded">Recorded</span><p>The ten homes in the level 202 records and their contact ruler.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/baryons/GUIDE.md" target="_blank" rel="noopener">Registration</a></p></li>
+<li><span class="kind k-supplied">Supplied</span><p>The start, the isolation of the row, the held tenth card and the detectors.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_14/README.md" target="_blank" rel="noopener">Reading</a></p></li>
+<li><span class="kind k-test">Test of this page</span><p>The state drawn here returns the published shell charges and both published rates exactly.</p><p class="links"><a href="data/nine.json">State as JSON</a> <a href="https://github.com/muellerberndt/oph-particles-model/blob/main/tools/test_data.mjs" target="_blank" rel="noopener">Test</a></p></li>
+</ul>
+  <h3>Scope</h3><p>Distances are counts of contacts along the row. Which body is heavier and what the bodies are remain open.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<dialog id="inside-why" aria-labelledby="inside-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="inside-why-h">From the surface to the inside</h2>
+  <h3>In plain words</h3>
+  <p>News travels one contact per round. So the journal of an observer after k rounds holds exactly the cells within k contacts, and every home reaches observer 0 at its own count.</p>
+<p>Comparing counts with six other observers turns every home into one count and three coordinates. The homes heard of by a given count lie in a ball around the observer, and the ball grows with the count. The pair of step 4 lies at count 9,154 for observer 0.</p>
+<p>Change the observer and every home shifts by one fixed amount. No cell sits at a place in space. Space is how observers read their records, and a particle is how a lasting pattern appears to them.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-lean">Machine-checked</span><p>A journal after k rounds holds exactly the cells within k contacts.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/Lean/Geometry/ObserverReceiptShells.lean" target="_blank" rel="noopener">ObserverReceiptShells.lean</a></p></li>
+<li><span class="kind k-lean">Machine-checked</span><p>One count and three coordinates per observer, and the exact change of observer.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/InsideOut.lean" target="_blank" rel="noopener">InsideOut.lean</a> <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/executable_observer_construction.pdf" target="_blank" rel="noopener">Executable paper</a></p></li>
+<li><span class="kind k-recorded">Recorded</span><p>Seven observers share 152,773,440 homes. From one count and three coordinates all 1,069,414,080 of their counts come back exactly.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/README.md" target="_blank" rel="noopener">Reading</a></p></li>
+<li><span class="kind k-recorded">Recorded</span><p>Seven journals with 1,594,628,602 entries are recovered from comparisons on the surface alone.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/PREFIX.md" target="_blank" rel="noopener">Reading</a></p></li>
+<li><span class="kind k-proved">Proved</span><p>Two surface channels give a field inside a ball, and a ruler and a clock make the ball a static de Sitter patch.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.pdf" target="_blank" rel="noopener">Spacetime paper</a></p></li>
+<li><span class="kind k-open">Open</span><p>The coordinates become distances after one more comparison. The same records fit placements in which observer 0 and observer B are anywhere from 2 to 837 units apart.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/README.md" target="_blank" rel="noopener">Reading</a></p></li>
+</ul>
+  <h3>Scope</h3><p>The homes drawn are a thin sample. They lie on a few sheets and do not fill the ball.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<dialog id="open-why" aria-labelledby="open-why-h">
+  <div class="body">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="open-why-h">What is known, what is open</h2>
+  <h3>In plain words</h3>
+  <p>On the left stands what a theorem proves and a reading of the law&#x27;s records shows. On the right stands what the records do not decide, with the comparison that would decide it.</p>
+<p>Everything on this page is read from records of cells that run one fixed rule. Where there is no reading yet, the page says why and shows nothing.</p>
+  <h3>Precisely, and where it is shown</h3>
+  <ul class="facts">
+<li><span class="kind k-proved">Proved</span><p>What is shown, with the patterns and how their neighbours recognise each.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 10</a></p></li>
+<li><span class="kind k-open">Open</span><p>What the records do not identify: spin, families and light, each with the comparison that would decide it.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf" target="_blank" rel="noopener">Paper, section 9</a></p></li>
+<li><span class="kind k-open">Open</span><p>Every property that Observer Patch Holography needs, graded on this law, with its open link.</p><p class="links"><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SCORECARD.md" target="_blank" rel="noopener">Scorecard</a></p></li>
+<li><span class="kind k-see">Look at it</span><p>Charge, colour and persistence tests per particle of the Standard Model.</p><p class="links"><a href="https://ldc.floatingpragma.ai/v5/standard-model.html" target="_blank" rel="noopener">Collider</a></p></li>
+</ul>
+  <h3>Scope</h3><p>In the archived run every contact is served once. The free evolution of the pairs and of the nine is started, shielded and repeated by hand. A complete group of cells has to enter it by the law&#x27;s own process for these patterns to be excitations of the running model.</p>
+  <p class="legend">Proved: a theorem with its proof in the paper. Machine-checked: the proof runs in Lean. Recorded: read from the archived run of the level 202 sphere or the complete small spheres. Prepared: simulated continuations of archived records. Supplied: put in by hand for the experiment. Declared: an input of the law. Test of this page: a check that the repository of this page runs.</p>
+  </div>
+</dialog>
+<noscript><p class="noscript">The pictures on this page are drawn by a script. The explanations of every step are in the page text.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

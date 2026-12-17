@@ -1,0 +1,48 @@
+# How particles work in Observer Patch Holography
+
+> A visual explainer. Cells on a sphere compare notes with their three neighbours by one fixed rule, the reciprocal seam law. What repair cannot remove, observers keep finding: the particles. The rule runs in your browser.
+
+Observer Patch Holography (OPH) is a theory of fundamental physics by Pragma Research. Its screen is a sphere of
+native observers: cells that read, compare, repair and write by one fixed rule, the reciprocal seam law. This page
+shows step by step how the lasting patterns of that law work and what observers read about them.
+
+## Steps
+- [How particles work](https://particles.floatingpragma.ai/#rule): The screen starts uniformly random, which is to say from nothing. Its cells compare notes with their three neighbours and repair by one fixed rule. Particles are what repair cannot remove.
+- [What repair cannot remove](https://particles.floatingpragma.ai/#leftover): A double beside an empty cell evens out into a pair with charges 0 and −1. A single unit cannot be halved, so it moves whole, by a coin.
+- [Read from outside](https://particles.floatingpragma.ai/#charge): Every card that crosses a seam leaves a note there. The notes around any ring add up to the charge inside, so the neighbours know a charge without seeing the card.
+- [A particle keeps a beat](https://particles.floatingpragma.ai/#beat): Two neighbours hold unlike charges and may trade them while nobody notes it. Their readings swing between the two orders and never settle. One ignored copy of the order stops the swing.
+- [Larger bodies](https://particles.floatingpragma.ai/#bodies): Nine cells trade their cards unread. Every reading comes out differently, and the averages keep one shape: a positive centre, two negative shells and a positive rim.
+- [From the surface to the inside](https://particles.floatingpragma.ai/#inside): On the screen there are only records. An observer reads the same records as a ball of space around itself, and the pattern appears there, at a range and a bearing.
+- [What is known, what is open](https://particles.floatingpragma.ai/#open)
+
+## Read from the records
+- Charge: Neighbours read −1, 0 and +⅓ from the seams around a pattern. The law declares the values.
+- Order of exchange: Left unread, two unlike neighbours keep both orders, and their readings show it at every later visit.
+- Persistence: The beat outlasts every wait. Proved, and read on continuations of 352 archived pairs.
+- Age: The partner's rate names the number of visits since the pair was left alone.
+- Shape: Nine cells keep one charge profile: positive centre, two negative shells, positive rim.
+
+## Open
+- Rest mass: Not known for any of these patterns. A rest mass is read from how a lasting pattern moves freely through the reconstructed space, on clocks and rulers that observers have calibrated. That takes a sphere far too large to simulate whole.
+- Motion through space: Counts are ranges in contacts. Missing: one independent ruler and one clock that separated observers share.
+- A start of its own: The free evolution of the pairs and the nine is started, shielded and repeated by hand. Missing: a complete group of cells that enters it by the law's own process.
+- Spin: Missing: a two-level record at fixed charge that an observer's own turns move, with a sign after one full turn and none after two.
+- Families: Missing: a record that tells a second and a third copy apart at equal charges.
+- Light: Missing: a signal that runs with no charge, has two transverse directions and is timed by separated receivers.
+- Names: The charges are those of the electron, the neutrino and the down antiquark, and the match is one of charges only. A name needs spin, families and light first.
+
+## Builds on
+- The holographic principle: ['t Hooft 1993](https://arxiv.org/abs/gr-qc/9310026), [Susskind 1995](https://arxiv.org/abs/hep-th/9409089). Here the boundary is the screen of cells, and each observer reads its own ball of space from the records stored there.
+- Anyons and topological defects as particles: [Kitaev 2003](https://arxiv.org/abs/quant-ph/9707021), [Levin and Wen 2005](https://arxiv.org/abs/cond-mat/0404617). Here the lasting patterns are what one fixed repair law cannot remove from a screen that starts at random.
+- Braided preons: [Bilson-Thompson 2005](https://arxiv.org/abs/hep-ph/0503213). Here a charge in thirds is a note that neighbours read on the seams around a pattern, and a larger body is a group of cells whose readings keep one shape.
+- Emergent gauge fields: [Wen 2002](https://arxiv.org/abs/hep-th/0109120). Here every write keeps a Gauss law on the seams, so neighbours read the charge inside any ring. Light itself is still open.
+
+## Sources
+- [Paper: Particles from Observer Consistency](https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf)
+- [The reciprocal seam law: specification](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md)
+- [Scorecard of the law](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SCORECARD.md)
+- [Large Defect Collider](https://ldc.floatingpragma.ai/): the same content with the archived data
+- [Observer Patch Holography](https://floatingpragma.ai/oph/)
+- [The 352 pairs with their rates](https://particles.floatingpragma.ai/data/pairs.json)
+
+Contact: info@floatingpragma.ai
