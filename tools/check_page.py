@@ -15,7 +15,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "web"
-STEPS = ["rule", "leftover", "charge", "beat", "bodies", "inside", "open", "origins"]
+STEPS = ["rule", "leftover", "charge", "beat", "bodies", "inside", "live", "open", "story", "origins"]
 SIZES = {"desktop": (1440, 900), "phone": (390, 844)}
 
 

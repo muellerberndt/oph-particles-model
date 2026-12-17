@@ -12,8 +12,21 @@ shows step by step how the lasting patterns of that law work and what observers 
 - [Read from outside](https://particles.floatingpragma.ai/#charge): Every card that crosses a seam leaves a note there. The notes around any ring add up to the charge inside, so the neighbours know a charge without seeing the card.
 - [A particle keeps a beat](https://particles.floatingpragma.ai/#beat): Two neighbours hold unlike charges and may trade them while nobody notes it. Their readings swing between the two orders and never settle. One ignored copy of the order stops the swing.
 - [Larger bodies](https://particles.floatingpragma.ai/#bodies): Nine cells trade their cards unread. Every reading comes out differently, and the averages keep one shape: a positive centre, two negative shells and a positive rim.
-- [From the surface to the inside](https://particles.floatingpragma.ai/#inside): On the screen there are only records. An observer reads the same records as a ball of space around itself, and the pattern appears there, at a range and a bearing.
+- [From the surface to the inside](https://particles.floatingpragma.ai/#inside): On the screen there are only records. The patch around an observer is its history, read as a quantum field. From the same records the observer builds a ball of space around itself, and the pattern appears there, at a range and a bearing.
+- [Where particles live](https://particles.floatingpragma.ai/#live)
 - [What is known, what is open](https://particles.floatingpragma.ai/#open)
+
+## Where particles live
+A particle lives in the records of observers, and those records hold a whole world. The patch of screen around an observer is its history, read as a quantum field. From the same records the observer builds a ball of space that grows out of its own frame. The balls of all observers fit into one de Sitter spacetime, and because a ball holds no more than its surface can store, gravity follows.
+
+[Figure](https://particles.floatingpragma.ai/img/oph-schematic.webp): The whole chain in one figure. On the left, native observers on the screen; the patch around observer P is its history, which P describes as its own quantum field, and where the patches of P and Q overlap they agree on shared records. On the right, the ball that P reconstructs as its own clock ticks, with the screen as its horizon. All that the ball holds must fit on that surface, so where entropy goes in at fixed volume, volumes contract: gravity.
+
+1. The screen: Native observers, echosahedra, run one repair rule on a sphere that starts uniformly random. What repair cannot remove lasts: the particles of steps 1 to 5.
+2. A patch is a history: After k rounds the journal of P holds exactly the cells within k contacts. That patch is P's history, and it reads as a quantum field in two directions of space and one of time.
+3. A ball grows out of P: Two readings of the patch field supply a third direction. The reports that first reach P at tick k of its own clock form shell k. Range is a round trip on that clock, bearing the direction of arrival.
+4. The screen is the horizon: P's ball ends at the screen, which a ruler and a clock read as its horizon: the static patch of de Sitter space, with Λ = 12π/A for the area A of the screen. Q keeps its own clock, and P and Q agree where their records compare.
+5. The surface limits the inside: Everything inside a ball is recorded on its boundary, and a full boundary holds no more. Entropy that enters at fixed volume costs area: the same volume ends up wrapped in less area, which is curved space.
+6. Gravity: Read on small balls by observers in ten states of motion through one event, that balance gives Einstein's equation, by theorem.
 
 ## Read from the records
 - Charge: Neighbours read −1, 0 and +⅓ from the seams around a pattern. The law declares the values.
@@ -21,9 +34,9 @@ shows step by step how the lasting patterns of that law work and what observers 
 - Persistence: The beat outlasts every wait. Proved, and read on continuations of 352 archived pairs.
 - Age: The partner's rate names the number of visits since the pair was left alone.
 - Shape: Nine cells keep one charge profile: positive centre, two negative shells, positive rim.
+- Place: Observer 0 finds the beating pair of step 4 in its own ball, at count 9,154. A change of observer shifts every home by one fixed amount.
 
 ## Open
-- Rest mass: Not known for any of these patterns. A rest mass is read from how a lasting pattern moves freely through the reconstructed space, on clocks and rulers that observers have calibrated. That takes a sphere far too large to simulate whole.
 - Motion through space: Counts are ranges in contacts. Missing: one independent ruler and one clock that separated observers share.
 - A start of its own: The free evolution of the pairs and the nine is started, shielded and repeated by hand. Missing: a complete group of cells that enters it by the law's own process.
 - Spin: Missing: a two-level record at fixed charge that an observer's own turns move, with a sign after one full turn and none after two.
@@ -31,14 +44,27 @@ shows step by step how the lasting patterns of that law work and what observers 
 - Light: Missing: a signal that runs with no charge, has two transverse directions and is timed by separated receivers.
 - Names: The charges are those of the electron, the neutrino and the down antiquark, and the match is one of charges only. A name needs spin, families and light first.
 
+## Observer Patch Holography in five parts
+1. The machine: Layer 1 computes the laws. Native observers, icosahedral cells with twelve ports, run the reciprocal seam law on a sphere that starts uniformly random. The laws of physics are what their repairs leave, and the particles are what repair cannot remove.
+2. A patch is a history: The patch of screen around each observer holds its history, read as a quantum field in two directions of space and one of time, with Born's rule. All observers share one order of events, and facts are what they agree on.
+3. One spacetime with gravity: Each observer reads its patch as a ball of space that grows out of its own frame. The balls fit into one de Sitter spacetime with the screen as horizon, and the area limit of every surface gives gravity.
+4. Layer 2 grows in that world: Stars, planets, life and people build up as composite observers, patches of very many cells that act as one. Natural selection works from the ground up.
+5. The Universe reads itself into existence: The basic equation is T(U) = U: observers recover the rule behind their records and build the machine that computes the same history, themselves included. Every consistent solution is a valid universe. The hypothesis is that ours is the sphere split 202 times; Observer Patch Holography shows that the world emerging there would be indistinguishable, to its observers, from ours.
+
 ## Builds on
 - The holographic principle: ['t Hooft 1993](https://arxiv.org/abs/gr-qc/9310026), [Susskind 1995](https://arxiv.org/abs/hep-th/9409089). Here the boundary is the screen of cells, and each observer reads its own ball of space from the records stored there.
 - Anyons and topological defects as particles: [Kitaev 2003](https://arxiv.org/abs/quant-ph/9707021), [Levin and Wen 2005](https://arxiv.org/abs/cond-mat/0404617). Here the lasting patterns are what one fixed repair law cannot remove from a screen that starts at random.
 - Braided preons: [Bilson-Thompson 2005](https://arxiv.org/abs/hep-ph/0503213). Here a charge in thirds is a note that neighbours read on the seams around a pattern, and a larger body is a group of cells whose readings keep one shape.
-- Emergent gauge fields: [Wen 2002](https://arxiv.org/abs/hep-th/0109120). Here every write keeps a Gauss law on the seams, so neighbours read the charge inside any ring. Light itself is still open.
+- Emergent gauge fields: [Wen 2002](https://arxiv.org/abs/hep-th/0109120). Here every write keeps a Gauss law on the seams, so neighbours read the charge inside any ring. Light is open on this law.
+- The horizon of de Sitter space: [Gibbons and Hawking 1977](https://doi.org/10.1103/PhysRevD.15.2738). Here the horizon of every observer is the screen, so the cosmological constant follows from its area.
+- Einstein's equation from entropy and area: [Jacobson 1995](https://arxiv.org/abs/gr-qc/9504004). Here the balance holds because the records of every ball have to fit on its boundary.
 
 ## Sources
-- [Paper: Particles from Observer Consistency](https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf)
+- [Paper: Particles from Observer Consistency: The Excitations of the Reciprocal Seam Law](https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_the_particle_zoo_from_observer_consistency.pdf)
+- [Gauge paper: Standard Model Gauge Structure under Complete-Response and Observer-Transport Premises](https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.pdf)
+- [Spacetime paper: Recovering Observer Spacetime and Einstein Dynamics from Overlap Consistency](https://github.com/FloatingPragma/observer-patch-holography/blob/main/paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.pdf)
+- [Flagship: Observers Who Read Their Universe into Existence](https://github.com/FloatingPragma/observer-patch-holography/blob/main/flagship/from_observer_consensus_to_standard_physics.pdf)
+- [The whole story in five parts](https://github.com/FloatingPragma/observer-patch-holography#the-story)
 - [The reciprocal seam law: specification](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SPEC.md)
 - [Scorecard of the law](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/SCORECARD.md)
 - [Large Defect Collider](https://ldc.floatingpragma.ai/): the same content with the archived data

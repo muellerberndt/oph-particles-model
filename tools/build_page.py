@@ -13,6 +13,8 @@ import html
 import json
 from pathlib import Path
 
+from chain import PICTURES
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 SITE = "https://particles.floatingpragma.ai/"
@@ -26,6 +28,11 @@ PAPER = RER + "paper/deriving_the_particle_zoo_from_observer_consistency.pdf"
 EXECUTABLE = RER + "paper/executable_observer_construction.pdf"
 SCREEN = RER + "paper/screen_microphysics_and_observer_synchronization.pdf"
 SPACETIME = RER + "paper/recovering_observer_spacetime_and_einstein_dynamics_from_overlap_consistency.pdf"
+GAUGE = RER + "paper/deriving_standard_model_gauge_structure_from_observer_overlap_consistency.pdf"
+FLAGSHIP = RER + "flagship/from_observer_consensus_to_standard_physics.pdf"
+STORY = "https://github.com/FloatingPragma/observer-patch-holography#the-story"
+BOOK = "https://oph-book.floatingpragma.ai/"
+WORLD = COLLIDER + "?mode=world&view=sky"
 TITLE = "How particles work · Observer Patch Holography"
 DESCRIPTION = ("A visual explainer. Cells on a sphere compare notes with their three neighbours by one fixed rule, "
                "the reciprocal seam law. What repair cannot remove, observers keep finding: the particles. "
@@ -101,6 +108,10 @@ STEPS = [
         precise=[
             ("proved", "What no repair can change: every write keeps the colour number, the weak number and the "
              "charge of the two ends. A region that nothing crosses keeps all three totals.", [("Paper, section 4", PAPER)]),
+            ("proved", "Twelve ports that answer faithfully and turn with the cell leave exactly one algebra of forces, "
+             "su(3) ⊕ su(2) ⊕ u(1): strong, weak and electromagnetic. On the five levels of a cell their answers "
+             "generate the group S(U(3) × U(2)), which sorts the patterns of a cell into six classes. Which global "
+             "form loops on physical carriers select is open.", [("Gauge paper", GAUGE), ("Paper, section 9", PAPER)]),
             ("proved", "The only possible pair: a double and an empty cell become the upper single, charge 0, and "
              "the lower single, charge −1. If the pair looks the same under every weak rotation, its state is "
              "(|4,5⟩ − |5,4⟩)/√2.", [("Paper, section 5", PAPER)]),
@@ -135,6 +146,10 @@ STEPS = [
             "from zero at every later stage, where an empty region gives zero.",
         ],
         precise=[
+            ("proved", "Charges come in whole units. The seams pay out exactly the charge of the label that crosses, so no "
+             "reading ever holds a fraction of a card, and whether the charge of a region is whole depends only on how "
+             "many colours it holds, counted modulo three. The gauge paper proves the same from the group alone.",
+             [("Paper, section 4", PAPER), ("Gauge paper", GAUGE)]),
             ("proved", "The neighbours know the charge. Every write keeps, at each end, the outward seam sum minus the "
              "charge. If the two agree at the start, then at every later stage and for every region the outward "
              "readings on its rim add up to the charge inside.", [("Paper, section 4", PAPER)]),
@@ -209,7 +224,7 @@ STEPS = [
              "shape: a positive centre, two negative shells and a positive rim.",
         label="Nine cells in a row with cards that change at every reading. Arcs mark readings with two positive "
               "cards at each of three distances from the centre. Bars show the average charge of each cell, and "
-              "dots the average of the readings taken so far.",
+              "dots the running average of the readings.",
         chips=[("Charge profile", ROW + "row_14/README.md"), ("Three distances", ROW + "row_13/projected_split.md"),
                ("Review", ROW + "row_14/REVIEW.md")],
         plain=[
@@ -217,7 +232,7 @@ STEPS = [
             "weak cards. In the neutral body these are one card of 0 and two of −1; the other body holds two of 0 "
             "and one of −1 and has charge +1. The cards trade unread, and each flash is one reading of all nine on a "
             "fresh copy.",
-            "No two readings need agree, yet the averages hold still, at every count. An even mixture of the same "
+            "No two readings need agree, and the averages hold steady at every count. An even mixture of the same "
             "cards would give zero at every cell of the neutral body, so the shape comes from the way the cards "
             "move together.",
             "If the body were two separate groups with whole charges, each at its own distances from the centre, "
@@ -238,38 +253,44 @@ STEPS = [
             ("test", "The state drawn here returns the published shell charges and both published rates exactly.",
              [("State as JSON", "data/nine.json"), ("Test", REPO + "tools/test_data.mjs")]),
         ],
-        scope="Distances are counts of contacts along the row. Which body is heavier and what the bodies are "
-              "remain open.",
+        scope="Distances are counts of contacts along the row. Which particles the two bodies are is open.",
     ),
     dict(
         id="inside", title="From the surface to the inside", stage="tall",
-        lead="On the screen there are only records. An observer reads the same records as a ball of space around "
-             "itself, and the pattern appears there, at a range and a bearing.",
+        lead="On the screen there are only records. The patch around an observer is its history, read as a quantum "
+             "field. From the same records the observer builds a ball of space around itself, and the pattern appears "
+             "there, at a range and a bearing.",
         label="Thousands of homes, first where they are stored on the surface, then at the places that observer 0 "
               "reconstructs from its counts. The homes heard of by a given count form a ball that grows with the "
               "count. The beating pair of step 4 is marked.",
         chips=[("Lean: change of observer", HOLO + "receivers/InsideOut.lean"), ("Reading", HOLO + "receivers/README.md"),
-               ("Reconstructed space in the Collider", COLLIDER + "?mode=world&view=sky")],
+               ("Hologram in the Collider", WORLD)],
         plain=[
             "News travels one contact per round. So the journal of an observer after k rounds holds exactly the "
-            "cells within k contacts, and every home reaches observer 0 at its own count.",
-            "Comparing counts with six other observers turns every home into one count and three coordinates. "
-            "The homes heard of by a given count lie in a ball around the observer, and the ball grows with the "
-            "count. The pair of step 4 lies at count 9,154 for observer 0.",
+            "cells within k contacts: a patch of the screen, and that patch is the observer's history. On a fine "
+            "screen the history reads as a quantum field in two directions of space and one of time.",
+            "Two readings of that field supply a third direction. Comparing counts with six other observers turns "
+            "every home into one count and three coordinates. The homes heard of by a given count lie in a ball around "
+            "the observer, one shell for each tick of its own clock, and the ball grows with the count. The pair of "
+            "step 4 lies at count 9,154 for observer 0.",
             "Change the observer and every home shifts by one fixed amount. No cell sits at a place in space. "
             "Space is how observers read their records, and a particle is how a lasting pattern appears to them.",
         ],
         precise=[
             ("lean", "A journal after k rounds holds exactly the cells within k contacts.",
              [("ObserverReceiptShells.lean", RER + "Lean/Geometry/ObserverReceiptShells.lean")]),
+            ("proved", "The history on a patch reads as a quantum field in two directions of space and one of time, and two "
+             "readings of the patch reconstruct the field of a ball in three. The wave step of the screen field is "
+             "declared.", [("Spacetime paper, section 4", SPACETIME),
+                           ("SurfaceHistoryReconstruction.lean", RER + "Lean/ObserverPatchHolography/EinsteinBranch/SurfaceHistoryReconstruction.lean")]),
             ("lean", "One count and three coordinates per observer, and the exact change of observer.",
              [("InsideOut.lean", HOLO + "receivers/InsideOut.lean"), ("Executable paper", EXECUTABLE)]),
             ("recorded", "Seven observers share 152,773,440 homes. From one count and three coordinates all "
              "1,069,414,080 of their counts come back exactly.", [("Reading", HOLO + "receivers/README.md")]),
             ("recorded", "Seven journals with 1,594,628,602 entries are recovered from comparisons on the surface "
              "alone.", [("Reading", HOLO + "receivers/PREFIX.md")]),
-            ("proved", "Two surface channels give a field inside a ball, and a ruler and a clock make the ball a "
-             "static de Sitter patch.", [("Spacetime paper", SPACETIME)]),
+            ("proved", "A ruler and a clock make the ball a static de Sitter patch. That they are the ruler and the "
+             "clock of the observers' own instruments awaits a formal proof.", [("Spacetime paper", SPACETIME)]),
             ("open", "The coordinates become distances after one more comparison. The same records fit placements in "
              "which observer 0 and observer B are anywhere from 2 to 837 units apart.", [("Reading", HOLO + "receivers/README.md")]),
         ],
@@ -284,11 +305,10 @@ KNOWN = [
     ("Persistence", "The beat outlasts every wait. Proved, and read on continuations of 352 archived pairs."),
     ("Age", "The partner's rate names the number of visits since the pair was left alone."),
     ("Shape", "Nine cells keep one charge profile: positive centre, two negative shells, positive rim."),
+    ("Place", "Observer 0 finds the beating pair of step 4 in its own ball, at count 9,154. A change of observer "
+     "shifts every home by one fixed amount."),
 ]
 OPEN = [
-    ("Rest mass", "Not known for any of these patterns. A rest mass is read from how a lasting pattern moves freely "
-     "through the reconstructed space, on clocks and rulers that observers have calibrated. That takes a sphere "
-     "far too large to simulate whole."),
     ("Motion through space", "Counts are ranges in contacts. Missing: one independent ruler and one clock that "
      "separated observers share."),
     ("A start of its own", "The free evolution of the pairs and the nine is started, shielded and repeated by hand. "
@@ -302,9 +322,9 @@ OPEN = [
      "charges only. A name needs spin, families and light first."),
 ]
 OPEN_PRECISE = [
-    ("proved", "What is shown, with the patterns and how their neighbours recognise each.", [("Paper, section 10", PAPER)]),
+    ("proved", "What is shown, with the patterns and how their neighbours recognise each.", [("Paper, section 12", PAPER)]),
     ("open", "What the records do not identify: spin, families and light, each with the comparison that would "
-     "decide it.", [("Paper, section 9", PAPER)]),
+     "decide it.", [("Paper, section 11", PAPER)]),
     ("open", "Every property that Observer Patch Holography needs, graded on this law, with its open link.",
      [("Scorecard", LAW + "SCORECARD.md")]),
     ("see", "Charge, colour and persistence tests per particle of the Standard Model.",
@@ -316,13 +336,98 @@ ROUTES = {
     "journey": "rule", "universe": "rule", "carrier": "rule", "observer": "rule", "zoom": "rule", "screen": "rule",
     "lab": "rule", "help": "rule", "defects": "leftover", "lattice": "leftover", "classes": "charge",
     "decoder": "charge", "particles": "charge", "readout": "beat", "nowave": "beat", "detector": "beat",
-    "field": "beat", "space": "inside", "cosmos": "inside", "map": "inside", "data": "open", "matches": "open",
+    "field": "beat", "space": "inside", "cosmos": "live", "map": "inside", "data": "open", "matches": "open",
     "results": "open", "masses": "open", "openwave": "open", "constructions": "open", "equations": "open",
     "cosmology": "open", "leptons": "open", "hadrons": "open", "spectrum": "open", "story": "rule", "findings": "open",
 }
 
 e = html.escape
 
+
+# Where particles live: the chain from the screen to gravity, one picture per link, each with its standing.
+LIVE_LEAD = ("A particle lives in the records of observers, and those records hold a whole world. The patch of screen "
+             "around an observer is its history, read as a quantum field. From the same records the observer builds a "
+             "ball of space that grows out of its own frame. The balls of all observers fit into one de Sitter "
+             "spacetime, and because a ball holds no more than its surface can store, gravity follows.")
+CHAIN = [
+    ("The screen", "Native observers, echosahedra, run one repair rule on a sphere that starts uniformly random. "
+     "What repair cannot remove lasts: the particles of steps 1 to 5.", [("lean", "Machine-checked: one history")]),
+    ("A patch is a history", "After k rounds the journal of P holds exactly the cells within k contacts. That patch "
+     "is P's history, and it reads as a quantum field in two directions of space and one of time.",
+     [("lean", "Machine-checked: the journal"), ("proved", "Proved: the patch field")]),
+    ("A ball grows out of P", "Two readings of the patch field supply a third direction. The reports that first reach "
+     "P at tick k of its own clock form shell k. Range is a round trip on that clock, bearing the direction of arrival.",
+     [("proved", "Proved: the ball"), ("recorded", "Recorded: seven observers")]),
+    ("The screen is the horizon", "P's ball ends at the screen, which a ruler and a clock read as its horizon: the "
+     "static patch of de Sitter space, with Λ = 12π/A for the area A of the screen. Q keeps its own clock, and P and Q "
+     "agree where their records compare.", [("proved", "Proved given a ruler and a clock"), ("open", "Open: the instruments' own")]),
+    ("The surface limits the inside", "Everything inside a ball is recorded on its boundary, and a full boundary holds "
+     "no more. Entropy that enters at fixed volume costs area: the same volume ends up wrapped in less area, which is "
+     "curved space.", [("proved", "Proved: area pays"), ("prepared", "Prepared: the contraction")]),
+    ("Gravity", "Read on small balls by observers in ten states of motion through one event, that balance gives "
+     "Einstein's equation, by theorem.", [("proved", "Proved in ten frames"), ("open", "Open: free rulers and clocks")]),
+]
+LIVE_PRECISE = [
+    ("lean", "Every order of service gives the same journals, on every finite sphere.", [("Consensus.lean", LAW + "Consensus.lean")]),
+    ("lean", "A journal after k rounds holds exactly the cells within k contacts, so the history of an observer is "
+     "written on the patch around it, and the edge of the patch moves one contact per round.",
+     [("ObserverReceiptShells.lean", RER + "Lean/Geometry/ObserverReceiptShells.lean"), ("PatchObserver.lean", RER + "Lean/Geometry/PatchObserver.lean")]),
+    ("proved", "On a fine screen the history on a patch reads as a quantum field in two directions of space and one of "
+     "time, and two readings of the patch reconstruct the field of a ball in three. The wave step of the screen field "
+     "is declared.", [("Spacetime paper, section 4", SPACETIME)]),
+    ("recorded", "Seven observers of the level 202 records recover their journals, 1,594,628,602 entries, from "
+     "comparisons on the surface alone. One count and three coordinates per observer return all 1,069,414,080 counts "
+     "under an exact change of observer, and the positions at each count form nested balls.",
+     [("Reading", HOLO + "receivers/README.md"), ("Holographic reconstruction", HOLO + "README.md")]),
+    ("proved", "Given a ruler and a clock, a ball that grows until it meets the screen is the static patch of de Sitter "
+     "space, and its horizon is the screen, so Λ = 12π/A for the area A of the screen.", [("Spacetime paper, section 5", SPACETIME)]),
+    ("open", "That the ruler and the clock are those that the observers' own instruments give awaits a formal proof.",
+     [("Spacetime paper, section 5", SPACETIME)]),
+    ("proved", "A ball and its boundary share one finite stock of records. When every joint record is in use, an "
+     "entropy gain inside at fixed volume costs boundary area. Read by observers in ten states of motion through one "
+     "event, this is Einstein's equation with G = 1/(4η), where η is the entropy per unit of area.",
+     [("Spacetime paper, sections 7 and 8", SPACETIME), ("QuantitativeSmallBall.lean", RER + "Lean/ObserverPatchHolography/EinsteinBranch/QuantitativeSmallBall.lean")]),
+    ("prepared", "On the level 202 records a calibrated reader finds entropy and area exactly balanced, and at fixed "
+     "volume the area contracts as forecast, −0.0975 against −0.0968.", [("Spacetime paper, section 9", SPACETIME)]),
+    ("open", "The same reading with free rulers and clocks, in ten frames.", [("Open premises", RER + "docs/BASIS.md")]),
+    ("see", "The ball that seven observers reconstruct from the level 202 records.", [("Hologram in the Collider", WORLD)]),
+]
+
+# The figure of the theory's front page, copied into web/img at web size.
+SCHEMATIC_ALT = ("Observer Patch Holography schematic. Left: the holographic screen, a sphere of area A with one native "
+                 "observer in every icosahedral cell, the echosahedron, which reads, records and acts. The patch of screen "
+                 "around observer P is P's history, which P describes as its own quantum field in two dimensions of space "
+                 "and one of time; observer Q has its own patch and field, and where the patches overlap the observers "
+                 "agree on shared records. Right: the inside-out ball that P reconstructs as its own clock ticks. Shell k "
+                 "holds the reports that first reached P at tick k; P measures ranges by round trips timed on its clock "
+                 "and bearings by the direction of arrival. The edge of the ball is the horizon, which is the screen: the "
+                 "de Sitter static patch, with Λ = 12π/A. All that the ball holds must fit on the area of its horizon, so "
+                 "where entropy goes in at fixed volume the boundary pays in area and volumes contract: gravity. Q keeps "
+                 "its own clock, and P and Q agree where they can compare records.")
+SCHEMATIC_CAPTION = ("The whole chain in one figure. On the left, native observers on the screen; the patch around "
+                     "observer P is its history, which P describes as its own quantum field, and where the patches of P "
+                     "and Q overlap they agree on shared records. On the right, the ball that P reconstructs as its own "
+                     "clock ticks, with the screen as its horizon. All that the ball holds must fit on that surface, so "
+                     "where entropy goes in at fixed volume, volumes contract: gravity.")
+
+# The five parts of the story, in the order of the theory's front page.
+FIVE = [
+    ("The machine", "Layer 1 computes the laws. Native observers, icosahedral cells with twelve ports, run the reciprocal "
+     "seam law on a sphere that starts uniformly random. The laws of physics are what their repairs leave, and the "
+     "particles are what repair cannot remove."),
+    ("A patch is a history", "The patch of screen around each observer holds its history, read as a quantum field in two "
+     "directions of space and one of time, with Born's rule. All observers share one order of events, and facts are "
+     "what they agree on."),
+    ("One spacetime with gravity", "Each observer reads its patch as a ball of space that grows out of its own frame. "
+     "The balls fit into one de Sitter spacetime with the screen as horizon, and the area limit of every surface "
+     "gives gravity."),
+    ("Layer 2 grows in that world", "Stars, planets, life and people build up as composite observers, patches of very "
+     "many cells that act as one. Natural selection works from the ground up."),
+    ("The Universe reads itself into existence", "The basic equation is T(U) = U: observers recover the rule behind "
+     "their records and build the machine that computes the same history, themselves included. Every consistent "
+     "solution is a valid universe. The hypothesis is that ours is the sphere split 202 times; Observer Patch "
+     "Holography shows that the world emerging there would be indistinguishable, to its observers, from ours."),
+]
 
 # Established work the ideas build on. Every link was checked against its arXiv record.
 ORIGINS = [
@@ -345,8 +450,16 @@ ORIGINS = [
     ("Emergent gauge fields",
      [("Wen 2002", "https://arxiv.org/abs/hep-th/0109120")],
      "Light can arise from the collective motion of a lattice model that contains no gauge field to begin with.",
-     "Here every write keeps a Gauss law on the seams, so neighbours read the charge inside any ring. Light itself "
-     "is still open.", "charge"),
+     "Here every write keeps a Gauss law on the seams, so neighbours read the charge inside any ring. Light is open "
+     "on this law.", "charge"),
+    ("The horizon of de Sitter space",
+     [("Gibbons and Hawking 1977", "https://doi.org/10.1103/PhysRevD.15.2738")],
+     "An observer in de Sitter space has a horizon with an area, an entropy and a temperature.",
+     "Here the horizon of every observer is the screen, so the cosmological constant follows from its area.", "live"),
+    ("Einstein's equation from entropy and area",
+     [("Jacobson 1995", "https://arxiv.org/abs/gr-qc/9504004")],
+     "Einstein's equation follows from a balance of entropy and area at every small horizon.",
+     "Here the balance holds because the records of every ball have to fit on its boundary.", "live"),
 ]
 
 
@@ -397,7 +510,7 @@ CONTROLS = {
       <li data-rule="1"><svg viewBox="0 0 92 26" aria-hidden="true"><use href="#pair-10"/><use href="#arrow" x="40"/><use href="#pair-coin" x="56"/></svg><span>One apart: a fair coin decides.</span><b>0</b></li>
     </ul>
     <p class="status" id="rule-status" aria-live="polite"></p>
-    <div class="actions"><button type="button" class="btn" id="rule-again">Run again</button><button type="button" class="btn" id="rule-new">New start</button></div>""",
+    <div class="actions"><button type="button" class="btn" id="rule-again">Run again</button><button type="button" class="btn" id="rule-random">Random start</button></div>""",
     "leftover": """
     <p class="status" id="leftover-status" aria-live="off"></p>
     <div class="actions"><button type="button" class="btn" id="leftover-many">Run 1,000 times</button></div>""",
@@ -464,7 +577,7 @@ def ledger():
     <p class="kicker">Step 7 <span>of 7</span></p>
     <h2 id="open-h">What is known, what is open</h2>
     <p class="lead">What observers of this law read from their records, and which comparisons are missing.</p>
-    {more('open', [("Paper, section 9", PAPER), ("Scorecard", LAW + "SCORECARD.md")])}
+    {more('open', [("Paper, section 11", PAPER), ("Scorecard", LAW + "SCORECARD.md")])}
   </div>
   <div class="ledger">
     <section class="read" aria-label="Read from the records"><h3>Read from the records</h3><ul>{rows(KNOWN)}</ul></section>
@@ -473,15 +586,55 @@ def ledger():
 </section>"""
 
 
+def live():
+    def item(n, title, words, tags, picture):
+        kinds = "".join(f'<span class="kind k-{k}">{e(t)}</span>' for k, t in tags)
+        return (f'<li><figure>{picture()}<figcaption><h3><span>{n}</span>{e(title)}</h3><p>{e(words)}</p>'
+                f'<p class="tags">{kinds}</p></figcaption></figure></li>')
+    items = "".join(item(i + 1, *c, PICTURES[i]) for i, c in enumerate(CHAIN))
+    return f"""
+<section class="live" id="live" aria-labelledby="live-h">
+  <div class="head">
+    <p class="kicker">From the screen to gravity</p>
+    <h2 id="live-h">Where particles live</h2>
+    <p class="lead">{e(LIVE_LEAD)}</p>
+  </div>
+  <figure class="schematic">
+    <a href="img/oph-schematic.webp" target="_blank" rel="noopener" aria-label="Open the figure at full size">
+      <picture><source srcset="img/oph-schematic.webp" type="image/webp"><img src="img/oph-schematic.jpg" width="2100" height="1207" loading="lazy" decoding="async" alt="{e(SCHEMATIC_ALT)}"></picture>
+    </a>
+    <figcaption>{e(SCHEMATIC_CAPTION)} {link("The figure on the theory's front page", STORY.replace("#the-story", ""))}</figcaption>
+  </figure>
+  <h3 class="chain-h">Link by link</h3>
+  <ol class="chain">{items}</ol>
+  <p class="after">The lasting patterns of steps 1 to 5 are what observers find in that ball, at a range and a bearing.
+  Every tick belongs to one observer's clock, and two observers agree where their records compare.</p>
+  {more('live', [("Spacetime paper", SPACETIME), ("Holographic reconstruction", HOLO + "README.md"), ("Hologram in the Collider", WORLD)])}
+</section>"""
+
+
+def story():
+    items = "".join(f'<li><h3><span>{i + 1}</span>{e(t)}</h3><p>{e(w)}</p></li>' for i, (t, w) in enumerate(FIVE))
+    return f"""
+<section class="story" id="story" aria-labelledby="story-h">
+  <h2 id="story-h">Observer Patch Holography in five parts</h2>
+  <p class="lead">The particles on this page belong to the first part. The whole story, with every theorem and run
+  behind it and the places where the comparison with measurements is weaker, is on the front page of the theory.</p>
+  <ol>{items}</ol>
+  <div class="more">{link("The whole story", STORY, "chip")}{link("Flagship paper", FLAGSHIP, "chip")}{link("Book", BOOK, "chip")}</div>
+</section>"""
+
+
 def origins():
     def item(title, cites, said, here, step):
         refs = " · ".join(link(a, href) for a, href in cites)
+        go = "See the picture" if step == "live" else "See the step"
         return (f'<li><h3>{e(title)}</h3><p class="cite">{refs}</p><p>{e(said)}</p>'
-                f'<p class="here">{e(here)} <a href="#{step}">See the step</a></p></li>')
+                f'<p class="here">{e(here)} <a href="#{step}">{go}</a></p></li>')
     return f"""
 <section class="origins" id="origins" aria-labelledby="origins-h">
   <h2 id="origins-h">Where these ideas come from</h2>
-  <p class="lead">OPH builds on established work. What it adds: the particles are stable defects of one fixed repair
+  <p class="lead">Observer Patch Holography (OPH) builds on established work. What it adds: the particles are stable defects of one fixed repair
   law on the observers' screen, and everything known about them is a reading that observers take from their records.</p>
   <ul>{"".join(item(*o) for o in ORIGINS)}</ul>
 </section>"""
@@ -499,9 +652,10 @@ def structured():
             "description": DESCRIPTION, "inLanguage": "en", "isAccessibleForFree": True,
             "learningResourceType": "Interactive explainer", "image": SITE + "og.jpg",
             "about": {"@id": "https://floatingpragma.ai/oph/#oph"}, "publisher": {"@id": "https://floatingpragma.ai/#org"},
-            "isBasedOn": [PAPER, LAW + "SPEC.md"],
+            "isBasedOn": [PAPER, GAUGE, FLAGSHIP, SPACETIME, LAW + "SPEC.md"],
             "hasPart": [{"@type": "WebPageElement", "name": s["title"], "url": SITE + "#" + s["id"]} for s in STEPS]
-            + [{"@type": "WebPageElement", "name": "What is known, what is open", "url": SITE + "#open"}],
+            + [{"@type": "WebPageElement", "name": "Where particles live", "url": SITE + "#live"},
+               {"@type": "WebPageElement", "name": "What is known, what is open", "url": SITE + "#open"}],
             "citation": [{"@type": "ScholarlyArticle", "name": f"{t}: {a}", "url": u} for t, cites, *_ in ORIGINS for a, u in cites],
             "sameAs": ["https://github.com/muellerberndt/oph-particles-model"]}
     return json.dumps({"@context": "https://schema.org", "@graph": [page, org, oph]}, ensure_ascii=False)
@@ -520,13 +674,26 @@ SYMBOLS = """<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 
 def page():
     rail = "".join(f'<a href="#{s["id"]}" data-step="{s["id"]}"><span>{e(s["title"])}</span></a>' for s in STEPS)
+    rail += '<a href="#live" data-step="live"><span>Where particles live</span></a>'
     rail += '<a href="#open" data-step="open"><span>Known and open</span></a>'
     dialogs = "".join(dialog(s["id"], s["title"], s["plain"], s["precise"], s.get("scope")) for s in STEPS)
+    dialogs += dialog("live", "Where particles live", [
+        "An observer on the screen is like someone at a pond who sees only the ripples. The patch around it holds "
+        "everything it has heard, and read in the right way it shows a ball of space around the observer.",
+        "Then count. Everything the ball contains is described by records on its boundary, and a boundary of given "
+        "area holds so many records and no more. Let the inside gain entropy while its volume stays the same: the "
+        "boundary has to describe more with the same stock, and the same volume ends up wrapped in less area. Less "
+        "area around the same volume is curved space, and that is gravity.",
+        "The field on the patch and the geometry of the ball are two readings of the same records, so quantum fields "
+        "and gravity fit together here by construction. A particle is a lasting pattern of the screen, and in the ball "
+        "it appears at a range and a bearing.",
+    ], LIVE_PRECISE, "Every picture is drawn for named observers, each on its own clock. No picture shows a time that "
+       "belongs to nobody or a container that holds the observers.")
     dialogs += dialog("open", "What is known, what is open", [
         "On the left stands what a theorem proves and a reading of the law's records shows. On the right stands what "
         "the records do not decide, with the comparison that would decide it.",
-        "Everything on this page is read from records of cells that run one fixed rule. Where there is no reading "
-        "yet, the page says why and shows nothing.",
+        "Everything on this page is read from records of cells that run one fixed rule. Where the records decide "
+        "nothing, the page names the comparison that would decide it.",
     ], OPEN_PRECISE, "In the archived run every contact is served once. The free evolution of the pairs and of the "
        "nine is started, shielded and repeated by hand. A complete group of cells has to enter it by the law's own "
        "process for these patterns to be excitations of the running model.")
@@ -580,16 +747,25 @@ def page():
 <nav class="rail" aria-label="Steps">{rail}</nav>
 <main>
 {sections}
+{live()}
 {ledger()}
+{story()}
 {origins()}
 </main>
 <footer>
   <p>One fixed rule, run by cells that do not think. Everything on this page is a reading of their records.</p>
+  <h2 class="papers-h">Papers</h2>
+  <ul class="papers">
+    <li>{link('Particles from Observer Consistency: The Excitations of the Reciprocal Seam Law', PAPER)}</li>
+    <li>{link('Standard Model Gauge Structure under Complete-Response and Observer-Transport Premises', GAUGE)}</li>
+    <li>{link('Recovering Observer Spacetime and Einstein Dynamics from Overlap Consistency', SPACETIME)}</li>
+    <li>{link('Observers Who Read Their Universe into Existence: Finite Consensus and the Reconstruction of Standard Physics', FLAGSHIP)}</li>
+  </ul>
   <ul>
     <li>{link('Pragma Research · floatingpragma.ai', 'https://floatingpragma.ai/')}</li>
     <li>{link('Large Defect Collider', 'https://ldc.floatingpragma.ai/')}</li>
-    <li>{link('Paper: Particles from Observer Consistency', PAPER)}</li>
     <li>{link('The reciprocal seam law', LAW + 'README.md')}</li>
+    <li>{link('Book', BOOK)}</li>
     <li>{link('All papers, proofs and code', 'https://github.com/FloatingPragma/observer-patch-holography')}</li>
     <li>{link('Source of this page', 'https://github.com/muellerberndt/oph-particles-model')}</li>
   </ul>
@@ -647,7 +823,15 @@ shows step by step how the lasting patterns of that law work and what observers 
 
 ## Steps
 {steps}
+- [Where particles live]({SITE}#live)
 - [What is known, what is open]({SITE}#open)
+
+## Where particles live
+{LIVE_LEAD}
+
+[Figure]({SITE}img/oph-schematic.webp): {SCHEMATIC_CAPTION}
+
+{chr(10).join(f"{i + 1}. {t}: {w}" for i, (t, w, _) in enumerate(CHAIN))}
 
 ## Read from the records
 {chr(10).join(f"- {a}: {b}" for a, b in KNOWN)}
@@ -655,11 +839,18 @@ shows step by step how the lasting patterns of that law work and what observers 
 ## Open
 {chr(10).join(f"- {a}: {b}" for a, b in OPEN)}
 
+## Observer Patch Holography in five parts
+{chr(10).join(f"{i + 1}. {t}: {w}" for i, (t, w) in enumerate(FIVE))}
+
 ## Builds on
 {chr(10).join(f"- {t}: " + ", ".join(f"[{a}]({u})" for a, u in cites) + f". {here}" for t, cites, _, here, _ in ORIGINS)}
 
 ## Sources
-- [Paper: Particles from Observer Consistency]({PAPER})
+- [Paper: Particles from Observer Consistency: The Excitations of the Reciprocal Seam Law]({PAPER})
+- [Gauge paper: Standard Model Gauge Structure under Complete-Response and Observer-Transport Premises]({GAUGE})
+- [Spacetime paper: Recovering Observer Spacetime and Einstein Dynamics from Overlap Consistency]({SPACETIME})
+- [Flagship: Observers Who Read Their Universe into Existence]({FLAGSHIP})
+- [The whole story in five parts]({STORY})
 - [The reciprocal seam law: specification]({LAW}SPEC.md)
 - [Scorecard of the law]({LAW}SCORECARD.md)
 - [Large Defect Collider](https://ldc.floatingpragma.ai/): the same content with the archived data

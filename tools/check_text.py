@@ -4,6 +4,7 @@
 
 * every link into the theory repository names a path that exists at one of the given checkouts and refs;
 * the visible text and the scripts use none of the excluded words, and no file names a local path;
+* the visible text names no particle mass and uses no progress word or contrast formula of the house style;
 * every page that the old site served is routed to a step of the new one.
 
 Exit status 1 on any finding.
@@ -20,6 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 RER = re.compile(r"https://github\.com/FloatingPragma/observer-patch-holography/(?:blob|tree)/main/([^\"'#?\s)]+)")
 WORDS = re.compile(r"\bhonest(?:ly|y)?\b|\bGeV\b|\bMeV\b|\bkeV\b|(?<![-_/])\bv5\b(?![-_])|—|\bmass of\b|\bmasses of\b", re.I)
+# No particle masses in any form, and the house style: no progress words and no contrast formulas.
+STYLE = re.compile(r"\bmass(?:es|ive)?\b|\bheav(?:y|ier|iest)\b|\bweigh(?:s|ed|ing)?\b|\binertia\b|\bnow\b|\balready\b|\bstill\b|"
+                   r"\bnot yet\b|\bcurrently\b|\brecent(?:ly)?\b|\bno longer\b|\bnew\b|\bnot (?:only|just|merely)\b|"
+                   r"\b(?:crucially|importantly|notably|moreover|furthermore|robust|comprehensive|seamless)\b", re.I)
 LOCAL = re.compile(r"/Users/|/private/tmp|/home/\w+|oph-meta|oph-physics-sim|oph-models|\bCodex\b|\bClaude\b|\bFable\b")
 OLD_PAGES = ["journey", "universe", "carrier", "observer", "defects", "lattice", "readout", "nowave", "space", "classes",
              "decoder", "story", "detector", "particles", "findings", "data"]  # the pages of the previous site
@@ -80,6 +85,9 @@ def main():
             continue
         for m in WORDS.finditer(text):
             problems.append(f"{p.relative_to(ROOT)}: excluded word {m.group(0)!r}")
+        if p.suffix in (".html", ".txt") or p.name == "README.md" or (p.suffix == ".js" and "web" in p.parts):
+            for m in STYLE.finditer(text):
+                problems.append(f"{p.relative_to(ROOT)}: style word {m.group(0)!r}")
     for path in sorted(links):
         if not any(exists(s, path) for s in a.source):
             problems.append(f"link to a path on no given branch: {path}")
